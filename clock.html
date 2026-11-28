@@ -453,6 +453,27 @@
     .note-body { padding: 18px 18px 22px; }
   }
 
+  /* 月末に下へ残す今月のカレンダー */
+  .cur-month {
+    width: 100%;
+    max-width: 1500px;
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 2px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cur-month[hidden] { display: none; }
+  .cur-heading {
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .cur-cal .cal-head { justify-content: center; }
+
   /* スマホでは 時計 → タイマー → カレンダー の順 */
   @media (max-width: 760px) {
     .clock-side { order: -1; }
@@ -556,6 +577,26 @@
     <h2 class="month-notes-title" id="month-notes-title"></h2>
     <div class="note-cards" id="note-cards"></div>
   </section>
+
+  <!-- 月末（26日以降）だけ、今月のカレンダーと行事をページの下に残す -->
+  <section class="cur-month" id="cur-section" aria-labelledby="cur-heading" hidden>
+    <h2 class="cur-heading" id="cur-heading"></h2>
+    <section class="panel calendar cur-cal" aria-label="今月のカレンダー">
+      <div class="cal-head">
+        <p class="cal-title" id="cur-cal-title"></p>
+      </div>
+      <div class="cal-grid" id="cur-cal-grid"></div>
+      <div class="season">
+        <div><span>行事</span><b id="cur-season-event"></b></div>
+        <div><span>旬</span><b id="cur-season-food"></b></div>
+        <div><span>花</span><b id="cur-season-flower"></b></div>
+      </div>
+    </section>
+    <section class="month-notes" id="cur-month-notes" aria-labelledby="cur-month-notes-title" hidden>
+      <h2 class="month-notes-title" id="cur-month-notes-title"></h2>
+      <div class="note-cards" id="cur-note-cards"></div>
+    </section>
+  </section>
 </main>
 
 <footer>
@@ -650,6 +691,26 @@
         basic: "法律に書かれた目的は「勤労をたつとび、生産を祝い、国民たがいに感謝しあう」こと。注目は「たがいに」のところ。誰かが誰かに感謝するだけじゃなくて、みんなでおたがいに「ありがとう」を言い合う日なんだ。",
         origin: "もとは「新嘗祭（にいなめさい）」という宮中の行事の日。その年にとれた新しいお米などを神にささげて、実りに感謝するお祭りだよ。戦前は国の祭日だったけれど、戦後の1948年に、今の名前の祝日になった。「新穀感謝の日」などの案もあった中で、戦後の立て直しは国民の働きと生産にかかっているという考えから、「勤労」の名前になったとされているよ。新嘗祭は、今も11月23日に宮中で行われているよ。"
       }
+    ],
+    12: [
+      {
+        date: "12月25日・祝日ではないよ",
+        name: "クリスマス",
+        img: "images/cal-christmas.jpg",
+        alt: "雪の降る街の大きなクリスマスツリーの前で、プレゼントを交換する高校生たちの水彩風イラスト",
+        hook: "じつは聖書には、イエスの誕生日が書かれていないって知ってた？",
+        basic: "イエス・キリストの誕生を祝う日。教会では、前の晩のクリスマス・イブから礼拝やミサが開かれるよ。日本では、家族や友だちとケーキを食べたり、プレゼントを贈り合ったりする日として広まっているね。",
+        origin: "聖書には、イエスが生まれた日付は書かれていないんだ。12月25日に祝うようになったのは、4世紀ごろのローマの教会からといわれているよ。日本では1552年、山口で宣教師たちが信者と一緒に開いたミサが、記録に残る最初のクリスマスとされている。一晩じゅう祈って、食事をともにしたんだって。"
+      },
+      {
+        date: "12月31日・祝日ではないよ",
+        name: "大みそか",
+        img: "images/cal-omisoka.jpg",
+        alt: "雪のつもったお寺で、たき火とちょうちんのそばに並び、除夜の鐘をつく人々の水彩風イラスト",
+        hook: "31日なのに「みそか（三十日）」。数字が合わないのはなぜ？",
+        basic: "1年の最後の日。年越しそばを食べたり、お寺で除夜の鐘をついたりして、新しい年を迎えるよ。鐘をつくのは108回。人の心をまよわせる108の「煩悩（ぼんのう）」をはらうため、という説がよく知られているよ（ほかにも説があります）。",
+        origin: "「みそか」は、もとは「三十日」のこと。昔のこよみ（旧暦）では、ひと月は29日か30日。そこで、日にちに関係なく月の最後の日を「みそか」とよぶようになったんだ。だから31日でも「みそか」。1年の最後のみそかだから「大みそか」だよ。その夜は「除夜（じょや）」とよばれ、古い年を除く夜という意味。昔は、新しい年の神さま（年神さま）を迎えるため、一晩じゅう起きて過ごす習わしがあったといわれているよ。"
+      }
     ]
   };
 
@@ -696,12 +757,17 @@
   let viewYear, viewMonth; // 表示中の年・月（月は 0〜11）
 
   function renderCalendar() {
+    fillCalendar("", viewYear, viewMonth);
+  }
+
+  // カレンダーを描く。p は id の頭につける文字（上のカレンダーは ""、下に残す今月は "cur-"）
+  function fillCalendar(p, viewYear, viewMonth) {
     const today = new Date();
     const holidays = holidaysOf(viewYear);
-    const grid = document.getElementById("cal-grid");
+    const grid = document.getElementById(p + "cal-grid");
     grid.innerHTML = "";
 
-    document.getElementById("cal-title").textContent = viewYear + "年 " + (viewMonth + 1) + "月";
+    document.getElementById(p + "cal-title").textContent = viewYear + "年 " + (viewMonth + 1) + "月";
 
     WEEK.forEach(function (w, i) {
       const el = document.createElement("div");
@@ -741,21 +807,21 @@
     }
 
     const s = SEASON[viewMonth];
-    document.getElementById("season-event").textContent = s[0];
-    document.getElementById("season-food").textContent = s[1];
-    document.getElementById("season-flower").textContent = s[2];
+    document.getElementById(p + "season-event").textContent = s[0];
+    document.getElementById(p + "season-food").textContent = s[1];
+    document.getElementById(p + "season-flower").textContent = s[2];
 
-    renderMonthNotes();
+    renderMonthNotes(p, viewMonth);
   }
 
-  function renderMonthNotes() {
+  function renderMonthNotes(p, viewMonth) {
     const notes = MONTH_NOTES[viewMonth + 1];
-    const cards = document.getElementById("note-cards");
+    const cards = document.getElementById(p + "note-cards");
     cards.innerHTML = "";
-    document.getElementById("month-notes").hidden = !notes;
+    document.getElementById(p + "month-notes").hidden = !notes;
     if (!notes) return;
 
-    document.getElementById("month-notes-title").textContent = (viewMonth + 1) + "月の行事と由来";
+    document.getElementById(p + "month-notes-title").textContent = (viewMonth + 1) + "月の行事と由来";
     notes.forEach(function (n) {
       const card = document.createElement("article");
       card.className = "panel note";
@@ -1292,9 +1358,22 @@
     const lastDay = new Date(now.getFullYear(), 11, 31);
     document.getElementById("remain").textContent = Math.round((lastDay - today) / 86400000);
 
-    viewYear = now.getFullYear();
-    viewMonth = now.getMonth();
+    // 26日を過ぎたら、カレンダーは次の月を先に見せる（‹ で今月にも戻れる）
+    const first = new Date(now.getFullYear(), now.getMonth() + (now.getDate() >= 26 ? 1 : 0), 1);
+    viewYear = first.getFullYear();
+    viewMonth = first.getMonth();
     renderCalendar();
+
+    // 月末のあいだは、今月のカレンダーと行事をページの下に残す
+    const cur = document.getElementById("cur-section");
+    cur.hidden = now.getDate() < 26;
+    if (!cur.hidden) {
+      const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const m = now.getMonth() + 1;
+      document.getElementById("cur-heading").textContent =
+        "まだ" + m + "月！ " + m + "月のカレンダー（" + m + "月" + monthEnd + "日まで）";
+      fillCalendar("cur-", now.getFullYear(), now.getMonth());
+    }
   }
 
   update();
