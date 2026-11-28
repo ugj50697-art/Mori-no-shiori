@@ -133,6 +133,9 @@ a {
   transition: background 0.2s, color 0.2s;
 }
 
+/* 時計とフラッシュカードのボタンを横に並べる（狭い画面では中央のまま折り返す） */
+.hero-clock { margin-left: 5px; margin-right: 5px; }
+
 .hero-clock:hover {
   background: var(--forest);
   color: var(--paper);

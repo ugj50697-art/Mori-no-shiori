@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Seeds for Future Generations / Over the Wall — 英単語フラッシュカード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f9ef;
+    --bg-soft:#eaf4e0;
+    --card:#ffffff;
+    --card-back:#fffdf4;
+    --ink:#22301f;
+    --ink-soft:#5a6b57;
+    --line:#d7e6c8;
+    --green:#2f9e5f;
+    --green-dark:#1f7a45;
+    --green-soft:#e2f3e4;
+    --coral:#e86a4a;
+    --coral-dark:#c94f31;
+    --coral-soft:#fdeae3;
+    --gold:#f2b33d;
+    --shadow:0 10px 24px rgba(46,90,40,.12);
+    --shadow-sm:0 4px 12px rgba(46,90,40,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131c14;
+      --bg-soft:#1a281b;
+      --card:#1e2b1f;
+      --card-back:#2a2a1e;
+      --ink:#eef6ea;
+      --ink-soft:#b7c8b0;
+      --line:#38503a;
+      --green:#4cc47c;
+      --green-dark:#7ad89d;
+      --green-soft:#243d2a;
+      --coral:#ff8a68;
+      --coral-dark:#ffa88f;
+      --coral-soft:#3d2a22;
+      --gold:#f2b33d;
+      --shadow:0 10px 24px rgba(0,0,0,.35);
+      --shadow-sm:0 4px 12px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+    line-height:1.6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px 64px;}
+  .back-link{
+    display:inline-block; margin-top:14px;
+    font-size:.88rem; font-weight:700; color:var(--green-dark); text-decoration:none;
+  }
+  .back-link:hover{text-decoration:underline;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:34px 4px 8px;
+    text-align:center;
+  }
+  .hero-badge{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    font-weight:900;
+    font-size:.85rem;
+    letter-spacing:.04em;
+    padding:6px 16px;
+    border-radius:999px;
+    box-shadow:var(--shadow-sm);
+  }
+  @media (prefers-color-scheme: dark){ .hero-badge{color:#0f1a10;} }
+  .hero h1{
+    margin:16px auto 6px;
+    font-size:clamp(1.55rem,5.2vw,2.5rem);
+    line-height:1.3;
+    font-weight:900;
+    max-width:820px;
+  }
+  .hero h1 .en{font-family:"Nunito",sans-serif; letter-spacing:.01em;}
+  .hero h1 .l6{color:var(--green-dark);}
+  .hero h1 .l7{color:var(--coral-dark);}
+  .hero-sub{
+    margin:6px auto 0;
+    color:var(--ink-soft);
+    font-size:1rem;
+    font-weight:700;
+    max-width:640px;
+  }
+  .hero-howto{
+    margin:18px auto 0;
+    max-width:640px;
+    background:var(--card);
+    border:2px dashed var(--line);
+    border-radius:16px;
+    padding:12px 16px;
+    font-size:.92rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-align:left;
+  }
+  .hero-howto b{color:var(--ink);}
+
+  /* ---------- Sticky control bar ---------- */
+  .controls{
+    position:sticky;
+    top:10px;
+    z-index:30;
+    margin-top:22px;
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:14px 16px;
+  }
+  .progress-row{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .progress-num{
+    font-family:"Nunito",sans-serif;
+    font-weight:900;
+    font-size:1.35rem;
+    white-space:nowrap;
+  }
+  .progress-num small{font-size:.85rem; color:var(--ink-soft); font-family:"Zen Maru Gothic",sans-serif; font-weight:700;}
+  .progress-track{
+    flex:1 1 160px;
+    height:16px;
+    background:var(--bg-soft);
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--green),var(--gold));
+    border-radius:999px;
+    transition:width .45s ease;
+  }
+  .progress-msg{font-size:.88rem; font-weight:900; color:var(--green-dark); white-space:nowrap;}
+  .btn-row{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;
+  }
+  .btn{
+    border:2px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    font-weight:900;
+    font-size:.92rem;
+    border-radius:999px;
+    padding:8px 18px;
+    box-shadow:var(--shadow-sm);
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.primary{background:var(--green); border-color:var(--green); color:#fff;}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#0f1a10;} }
+  .btn.warn{background:var(--coral-soft); border-color:var(--coral); color:var(--coral-dark);}
+  .lesson-jump{margin-left:auto; display:flex; gap:8px;}
+  .lesson-jump a{
+    display:inline-flex; align-items:center;
+    min-height:44px; padding:8px 14px;
+    border-radius:999px; font-weight:900; font-size:.88rem;
+    text-decoration:none;
+  }
+  .jump-l6{background:var(--green-soft); color:var(--green-dark); border:2px solid var(--green);}
+  .jump-l7{background:var(--coral-soft); color:var(--coral-dark); border:2px solid var(--coral);}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:44px; scroll-margin-top:150px;}
+  .sec-head{display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+  .sec-no{
+    font-family:"Nunito",sans-serif; font-weight:900; color:#fff;
+    width:56px; height:56px; border-radius:18px; flex:0 0 auto;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    line-height:1.05; box-shadow:var(--shadow-sm);
+  }
+  .sec-no small{font-size:.58rem; letter-spacing:.08em;}
+  .sec-no b{font-size:1.35rem;}
+  .l6 .sec-no{background:var(--green);}
+  .l7 .sec-no{background:var(--coral);}
+  @media (prefers-color-scheme: dark){ .sec-no{color:#101a10;} }
+  .sec-head h2{
+    margin:0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:900; line-height:1.3;
+  }
+  .sec-head h2 .en{font-family:"Nunito",sans-serif;}
+  .sec-head p{margin:2px 0 0; color:var(--ink-soft); font-weight:700; font-size:.95rem;}
+  .sec-count{
+    margin-left:auto; font-weight:900; font-size:.9rem;
+    background:var(--card); border:2px solid var(--line);
+    padding:6px 14px; border-radius:999px; white-space:nowrap;
+  }
+  .sec-note{font-size:.82rem; color:var(--ink-soft); font-weight:700; margin-top:6px;}
+
+  /* ---------- Card grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:18px;
+    margin-top:20px;
+  }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr;} }
+  .fc{display:flex; flex-direction:column; gap:10px;}
+  .flip{
+    perspective:1200px;
+    height:288px;
+    cursor:pointer;
+    border-radius:22px;
+    outline:none;
+  }
+  .flip:focus-visible{box-shadow:0 0 0 4px var(--gold);}
+  .flip-inner{
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .55s cubic-bezier(.3,.7,.3,1);
+  }
+  .fc.flipped .flip-inner{transform:rotateY(180deg);}
+  @media (prefers-reduced-motion: reduce){
+    .flip-inner{transition:none;}
+    html{scroll-behavior:auto;}
+  }
+  .face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:22px;
+    padding:18px 20px;
+    display:flex; flex-direction:column;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .face.front{background:var(--card); border:2px solid var(--line); border-top:8px solid var(--green);}
+  .l7 .face.front{border-top-color:var(--coral);}
+  .face.back{
+    background:var(--card-back);
+    border:2px solid var(--gold);
+    transform:rotateY(180deg);
+    overflow-y:auto;
+  }
+  .face-top{display:flex; align-items:center; gap:8px;}
+  .card-no{
+    font-family:"Nunito",sans-serif; font-weight:900; font-size:.8rem;
+    background:var(--bg-soft); border:1px solid var(--line);
+    padding:2px 10px; border-radius:999px; color:var(--ink-soft);
+  }
+  .done-badge{
+    margin-left:auto; font-size:.78rem; font-weight:900;
+    color:var(--green-dark); background:var(--green-soft);
+    border:1px solid var(--green); border-radius:999px; padding:2px 10px;
+    visibility:hidden;
+  }
+  .fc.learned .done-badge{visibility:visible;}
+  .fc.learned .face.front{border-color:var(--green);}
+  .word{
+    font-family:"Nunito",sans-serif; font-weight:900;
+    font-size:clamp(1.9rem,7vw,2.35rem);
+    line-height:1.15; text-align:center;
+    margin:auto 0 4px;
+    word-break:break-word;
+  }
+  .pron{
+    display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .ipa{font-family:"Nunito",sans-serif; font-weight:800; font-size:1.12rem; color:var(--ink-soft);}
+  .kana{
+    font-weight:900; font-size:1.05rem;
+    background:var(--gold); color:#3a2a05;
+    padding:3px 12px; border-radius:999px;
+  }
+  .fc.w-long .word{font-size:1.65rem;}
+  .fc.p-compact .pron{flex-wrap:nowrap; gap:6px;}
+  .fc.p-compact .ipa{font-size:.88rem;}
+  .fc.p-compact .kana{font-size:.85rem; padding:3px 8px;}
+  .speak-row{display:flex; justify-content:center; margin-bottom:2px;}
+  .speak-btn{
+    border:2px solid var(--line); background:var(--bg-soft); color:var(--ink);
+    border-radius:999px; font-weight:900; font-size:.85rem; padding:4px 16px;
+    min-height:40px;
+  }
+  .tap-hint{
+    text-align:center; font-size:.8rem; font-weight:700; color:var(--ink-soft);
+    margin-top:auto;
+  }
+  /* back face */
+  .meaning{
+    font-size:1.32rem; font-weight:900; line-height:1.4;
+    text-align:center; margin:8px 0 12px;
+  }
+  .ex-label{font-size:.75rem; font-weight:900; letter-spacing:.06em; color:var(--ink-soft);}
+  .ex-en{
+    font-family:"Nunito",sans-serif; font-weight:800; font-size:1.02rem; line-height:1.45;
+    margin:2px 0 4px;
+  }
+  .ex-en .hl{color:var(--green-dark); text-decoration:underline; text-underline-offset:3px;}
+  .l7 .ex-en .hl{color:var(--coral-dark);}
+  .ex-ja{font-size:.92rem; font-weight:700; color:var(--ink-soft); margin:0 0 8px;}
+  .ex-note{
+    font-size:.9rem; font-weight:700; color:var(--ink-soft);
+    background:var(--bg-soft); border-radius:12px; padding:10px 12px; margin-top:4px;
+  }
+  .learn-btn{
+    width:100%;
+    border-radius:14px;
+    border:2px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    font-weight:900; font-size:1rem;
+    padding:10px;
+    box-shadow:var(--shadow-sm);
+  }
+  .learn-btn .box{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border:2px solid currentColor; border-radius:6px;
+    margin-right:8px; vertical-align:-5px; font-size:.9rem; line-height:1;
+  }
+  .fc.learned .learn-btn{
+    background:var(--green); border-color:var(--green); color:#fff;
+  }
+  @media (prefers-color-scheme: dark){ .fc.learned .learn-btn{color:#0f1a10;} }
+
+  footer{
+    margin-top:56px; text-align:center; color:var(--ink-soft);
+    font-size:.85rem; font-weight:700;
+  }
+  .finish-banner{
+    display:none;
+    margin-top:22px; text-align:center;
+    background:var(--green-soft); border:2px solid var(--green);
+    border-radius:20px; padding:18px;
+    font-weight:900; font-size:1.1rem; color:var(--green-dark);
+  }
+  .finish-banner.show{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-link" href="index.html">← 森のしおりへ戻る</a>
+
+  <header class="hero">
+    <span class="hero-badge">英語 ・ 試験範囲フラッシュカード</span>
+    <h1><span class="en l6">Seeds for Future Generations</span> / <span class="en l7">Over the Wall</span><br />英単語フラッシュカード</h1>
+    <p class="hero-sub">Lesson 6（24語）＋ Lesson 7（16語）＝ 全40語。発音記号の横にカタカナの読み方つきだよ。</p>
+    <div class="hero-howto">
+      <b>使い方：</b> カードをタップすると裏返って、意味と本文の例文が出るよ。読めたら 🔊 で発音チェック、覚えたら下の「覚えた」ボタンを押そう。電車の中でも片手でできるよ。
+    </div>
+  </header>
+
+  <div class="controls" aria-label="学習コントロール">
+    <div class="progress-row">
+      <div class="progress-num"><span id="doneCount">0</span> <small>/ 40 覚えた</small></div>
+      <div class="progress-track" role="progressbar" aria-label="覚えた割合" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-msg" id="progressMsg">まずは1枚めくってみよう！</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="shuffleBtn" type="button">🔀 シャッフル</button>
+      <button class="btn" id="allFrontBtn" type="button">すべて表にする</button>
+      <button class="btn" id="allBackBtn" type="button">すべて裏にする</button>
+      <button class="btn warn" id="resetBtn" type="button">覚えたをリセット</button>
+      <div class="lesson-jump">
+        <a class="jump-l6" href="#lesson6">Lesson 6 へ</a>
+        <a class="jump-l7" href="#lesson7">Lesson 7 へ</a>
+      </div>
+    </div>
+    <div class="finish-banner" id="finishBanner">🎉 全40語コンプリート！ よくがんばったね。この調子でテストもばっちり！</div>
+  </div>
+
+  <section class="l6" id="lesson6">
+    <div class="sec-head">
+      <div class="sec-no"><small>LESSON</small><b>6</b></div>
+      <div>
+        <h2><span class="en">Seeds for Future Generations</span></h2>
+        <p>伝統野菜を未来につなぐ ― 京都・桂高校の京野菜部のお話（教科書 p.78–83）</p>
+      </div>
+      <div class="sec-count" id="count6">0 / 24 覚えた</div>
+    </div>
+    <div class="grid" id="grid6"></div>
+  </section>
+
+  <section class="l7" id="lesson7">
+    <div class="sec-head">
+      <div class="sec-no"><small>LESSON</small><b>7</b></div>
+      <div>
+        <h2><span class="en">Over the Wall</span></h2>
+        <p>アートで世界をつなぐ ― 壁画アーティスト、ミヤザキケンスケさんのお話（教科書 p.92–95）</p>
+        <p class="sec-note">※ 今回のカードは Part 1–2（p.94–95）の範囲です。shine / nighttime は p.93 の新出語です。</p>
+      </div>
+      <div class="sec-count" id="count7">0 / 16 覚えた</div>
+    </div>
+    <div class="grid" id="grid7"></div>
+  </section>
+
+  <footer>
+    <p>カードの例文は教科書本文から取っています。何周もめくって、声に出して覚えよう！</p>
+    <p><a class="back-link" href="index.html">← 森のしおりへ戻る</a></p>
+  </footer>
+</div>
+
+<script>
+var LESSON6 = [
+ {w:"heritage", ipa:"/ˈherɪtɪdʒ/", kana:"ヘリタッジ", m:"受け継がれてきたもの、伝統", ex:"Kyo-yasai means heritage vegetables.", ja:"京野菜は伝統野菜という意味です"},
+ {w:"eggplant", ipa:"/ˈeɡplænt/", kana:"エッグプラント", m:"ナス", ex:"Kamo nasu is a kind of eggplant.", ja:"賀茂なすはナスの一種です"},
+ {w:"juicy", ipa:"/ˈdʒuːsi/", kana:"ジュースィー", m:"みずみずしい", ex:"It has a round shape and is very juicy.", ja:"丸い形で、とてもみずみずしい"},
+ {w:"decline", ipa:"/dɪˈklaɪn/", kana:"ディクライン", m:"減少する", ex:"The number of kyo-yasai farmers is declining.", ja:"京野菜農家の数が減っている"},
+ {w:"originate", ipa:"/əˈrɪdʒɪneɪt/", kana:"オリジネイト", m:"（in ～）～に起源をもつ", ex:"Vegetables that originated in Kyoto.", ja:"京都に起源をもつ野菜"},
+ {w:"vivid", ipa:"/ˈvɪvɪd/", kana:"ヴィヴィッド", m:"鮮やかな（色）", ex:"They come in vivid colors.", ja:"鮮やかな色をしている"},
+ {w:"mission", ipa:"/ˈmɪʃn/", kana:"ミッション", m:"使命、任務", ex:"Our club's mission is to preserve kyo-yasai.", ja:"私たちのクラブの使命は京野菜を守ることです"},
+ {w:"seed", ipa:"/siːd/", kana:"スィード", m:"種", ex:"We collect their seeds from local farmers.", ja:"地元の農家から種を集めます"},
+ {w:"preserve", ipa:"/prɪˈzɜːrv/", kana:"プリザーヴ", m:"保存する、守り続ける", ex:"To preserve kyo-yasai for future generations.", ja:"未来の世代のために京野菜を守る"},
+ {w:"collect", ipa:"/kəˈlekt/", kana:"コレクト", m:"集める", ex:"We collect their seeds.", ja:"種を集める"},
+ {w:"harvest", ipa:"/ˈhɑːrvɪst/", kana:"ハーヴィスト", m:"収穫する", ex:"Grow them, and harvest the vegetables.", ja:"育てて、野菜を収穫する"},
+ {w:"pick", ipa:"/pɪk/", kana:"ピック", m:"摘み取る、収穫する", ex:"Picking the vegetables on extremely hot days.", ja:"とても暑い日に野菜を摘み取ること"},
+ {w:"extremely", ipa:"/ɪkˈstriːmli/", kana:"イクストリームリィ", m:"非常に、極めて", ex:"On extremely hot days in summer.", ja:"夏の非常に暑い日に"},
+ {w:"squash", ipa:"/skwɑːʃ/", kana:"スクワッシュ", m:"ウリ科の野菜（カボチャ・ウリなど）", ex:"Katsura uri, a kind of squash.", ja:"桂うり、ウリ科の野菜の一種"},
+ {w:"process", ipa:"/ˈprɑːses/", kana:"プラセス", m:"過程；加工する", ex:"I really enjoy the whole process.", ja:"全体の過程が本当に楽しい", ex2:"We process squash.", ja2:"ウリを加工する"},
+ {w:"accomplishment", ipa:"/əˈkɑːmplɪʃmənt/", kana:"アカンプリッシュメント", m:"達成（感）", ex:"It gives me a sense of accomplishment.", ja:"達成感が得られます"},
+ {w:"recipe", ipa:"/ˈresəpi/", kana:"レシピ", m:"レシピ、調理法", ex:"Products and recipes that include kyo-yasai.", ja:"京野菜を使った製品やレシピ"},
+ {w:"instance", ipa:"/ˈɪnstəns/", kana:"インスタンス", m:"例（for instance = たとえば）", ex:"For instance, we process squash.", ja:"たとえば、ウリを加工します"},
+ {w:"vacuum-pack", ipa:"/ˈvækjuːəm pæk/", kana:"ヴァキュームパック", m:"真空パックする", ex:"We vacuum-pack them.", ja:"真空パックする"},
+ {w:"directly", ipa:"/dəˈrektli/", kana:"ディレクトリィ", m:"直接に", ex:"We sell the vegetables directly to the local people.", ja:"地元の人に野菜を直接売る"},
+ {w:"confident", ipa:"/ˈkɑːnfɪdənt/", kana:"カンフィデント", m:"自信に満ちた", ex:"I feel more confident.", ja:"もっと自信が持てる"},
+ {w:"connected", ipa:"/kəˈnektɪd/", kana:"コネクティッド", m:"つながっている", ex:"Getting more connected to our community.", ja:"地域とのつながりが深まる"},
+ {w:"community", ipa:"/kəˈmjuːnəti/", kana:"コミュニティー", m:"地域社会", ex:"Our community.", ja:"私たちの地域社会"},
+ {w:"invaluable", ipa:"/ɪnˈvæljuəbl/", kana:"インヴァリュアブル", m:"非常に貴重な", ex:"An invaluable experience for us.", ja:"私たちにとって非常に貴重な経験"}
+];
+var LESSON7 = [
+ {w:"shine", ipa:"/ʃaɪn/", kana:"シャイン", m:"輝く", note:"p.93の新出語です（この範囲の本文には例文がありません）。"},
+ {w:"nighttime", ipa:"/ˈnaɪttaɪm/", kana:"ナイトタイム", m:"夜間", note:"p.93の新出語です（この範囲の本文には例文がありません）。"},
+ {w:"description", ipa:"/dɪˈskrɪpʃn/", kana:"ディスクリプション", m:"描写、説明", ex:"Which is the best description of the picture?", ja:"絵の説明として最適なのはどれ？"},
+ {w:"relative", ipa:"/ˈrelətɪv/", kana:"レラティヴ", m:"親戚", ex:"I visited relatives in Belgium.", ja:"ベルギーの親戚を訪ねた"},
+ {w:"left behind", ipa:"/left bɪˈhaɪnd/", kana:"レフト ビハインド", m:"置いていかれた（feel left behind = 置いて行かれたと感じる）", ex:"I felt left behind.", ja:"置いて行かれた気がした"},
+ {w:"neighborhood", ipa:"/ˈneɪbərhʊd/", kana:"ネイバーフッド", m:"近所、地域", ex:"Pictures of the neighborhood.", ja:"近所の絵"},
+ {w:"farewell", ipa:"/ˌferˈwel/", kana:"フェアウェル", m:"別れ（farewell party = 送別会）", ex:"At my farewell party.", ja:"私の送別会で"},
+ {w:"praise", ipa:"/preɪz/", kana:"プレイズ", m:"ほめる", ex:"Everyone praised my pictures.", ja:"みんなが私の絵をほめてくれた"},
+ {w:"lonely", ipa:"/ˈloʊnli/", kana:"ロウンリィ", m:"寂しい", ex:"I felt lonely.", ja:"寂しく感じた"},
+ {w:"connect", ipa:"/kəˈnekt/", kana:"コネクト", m:"つなぐ", ex:"Art can connect people.", ja:"アートは人々をつなぐことができる"},
+ {w:"mural", ipa:"/ˈmjʊrəl/", kana:"ミューラル", m:"壁画", ex:"I created a mural for a school.", ja:"学校のために壁画を作った"},
+ {w:"draw", ipa:"/drɔː/", kana:"ドロー", m:"描く（過去形 drew /druː/ ドゥルー）", ex:"I drew a huge dragon.", ja:"大きなドラゴンを描いた"},
+ {w:"erase", ipa:"/ɪˈreɪs/", kana:"イレイス", m:"消す", ex:"I had to erase it.", ja:"それを消さなければならなかった"},
+ {w:"scare", ipa:"/sker/", kana:"スケア", m:"怖がらせる", ex:"It scared the children.", ja:"子どもたちを怖がらせた"},
+ {w:"delighted", ipa:"/dɪˈlaɪtɪd/", kana:"ディライティッド", m:"とても喜んでいる", ex:"The children looked so delighted.", ja:"子どもたちはとても喜んでいた"},
+ {w:"launch", ipa:"/lɔːntʃ/", kana:"ローンチ", m:"始まり、開始", ex:"The launch of the \"Over the Wall\" project.", ja:"「Over the Wall」プロジェクトの始まり"}
+];
+
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function highlight(ex, word){
+  var e = esc(ex);
+  var base = word.split(" ")[0];
+  var forms = [word, base, base+"s", base+"d", base+"ed", base.replace(/e$/,"")+"ing"];
+  for (var i=0;i<forms.length;i++){
+    var f = forms[i];
+    var idx = e.toLowerCase().indexOf(f.toLowerCase());
+    if (idx >= 0){
+      return e.slice(0,idx) + '<span class="hl">' + e.slice(idx, idx+f.length) + '</span>' + e.slice(idx+f.length);
+    }
+  }
+  return e;
+}
+
+function buildCard(item, lesson, num){
+  var fc = document.createElement("div");
+  fc.className = "fc";
+  if (item.w.length >= 12) fc.classList.add("w-long");
+  if (item.ipa.length + item.kana.length >= 27) fc.classList.add("p-compact");
+  fc.dataset.lesson = lesson;
+
+  var backInner = "";
+  backInner += '<div class="face-top"><span class="card-no">' + lesson + "-" + num + '</span><span class="done-badge">✓ 覚えた</span></div>';
+  backInner += '<div class="meaning">' + esc(item.m) + '</div>';
+  if (item.ex){
+    backInner += '<div class="ex-label">本文の例文</div>';
+    backInner += '<p class="ex-en">' + highlight(item.ex, item.w) + '</p>';
+    backInner += '<p class="ex-ja">' + esc(item.ja) + '</p>';
+    if (item.ex2){
+      backInner += '<p class="ex-en">' + highlight(item.ex2, item.w) + '</p>';
+      backInner += '<p class="ex-ja">' + esc(item.ja2) + '</p>';
+    }
+  } else if (item.note){
+    backInner += '<div class="ex-note">' + esc(item.note) + '</div>';
+  }
+  backInner += '<div class="tap-hint">タップで表に戻る</div>';
+
+  fc.innerHTML =
+    '<div class="flip" role="button" tabindex="0" aria-label="' + esc(item.w) + ' のカード。押すと裏返ります">' +
+      '<div class="flip-inner">' +
+        '<div class="face front">' +
+          '<div class="face-top"><span class="card-no">' + lesson + "-" + num + '</span><span class="done-badge">✓ 覚えた</span></div>' +
+          '<div class="word">' + esc(item.w) + '</div>' +
+          '<div class="pron"><span class="ipa">' + esc(item.ipa) + '</span><span class="kana">' + esc(item.kana) + '</span></div>' +
+          '<div class="speak-row"><button class="speak-btn" type="button" data-word="' + esc(item.w) + '">🔊 発音を聞く</button></div>' +
+          '<div class="tap-hint">タップで意味を見る 👆</div>' +
+        '</div>' +
+        '<div class="face back">' + backInner + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<button class="learn-btn" type="button" aria-pressed="false"><span class="box"></span>覚えた</button>';
+
+  var flip = fc.querySelector(".flip");
+  function toggleFlip(){
+    fc.classList.toggle("flipped");
+  }
+  flip.addEventListener("click", toggleFlip);
+  flip.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); toggleFlip(); }
+  });
+
+  var speakBtn = fc.querySelector(".speak-btn");
+  speakBtn.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    speak(item.w);
+  });
+
+  var learnBtn = fc.querySelector(".learn-btn");
+  learnBtn.addEventListener("click", function(){
+    var on = fc.classList.toggle("learned");
+    learnBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    learnBtn.querySelector(".box").textContent = on ? "✓" : "";
+    updateProgress();
+  });
+
+  return fc;
+}
+
+function speak(text){
+  try{
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+var grid6 = document.getElementById("grid6");
+var grid7 = document.getElementById("grid7");
+LESSON6.forEach(function(item, i){ grid6.appendChild(buildCard(item, "L6", i+1)); });
+LESSON7.forEach(function(item, i){ grid7.appendChild(buildCard(item, "L7", i+1)); });
+
+var TOTAL = 40;
+function countLearned(lesson){
+  var sel = lesson ? '.fc.learned[data-lesson="' + lesson + '"]' : ".fc.learned";
+  return document.querySelectorAll(sel).length;
+}
+function updateProgress(){
+  var done = countLearned(null);
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("progressFill").style.width = (done / TOTAL * 100) + "%";
+  document.getElementById("progressBar").setAttribute("aria-valuenow", done);
+  document.getElementById("count6").textContent = countLearned("L6") + " / 24 覚えた";
+  document.getElementById("count7").textContent = countLearned("L7") + " / 16 覚えた";
+  var msg = document.getElementById("progressMsg");
+  if (done === 0) msg.textContent = "まずは1枚めくってみよう！";
+  else if (done < 10) msg.textContent = "いいスタート！その調子 👍";
+  else if (done < 20) msg.textContent = "半分が見えてきたよ！";
+  else if (done < 30) msg.textContent = "折り返し地点を通過！";
+  else if (done < 40) msg.textContent = "ゴールまであと少し！";
+  else msg.textContent = "全40語クリア！🎉";
+  document.getElementById("finishBanner").classList.toggle("show", done === TOTAL);
+}
+
+function shuffleGrid(grid){
+  var cards = Array.prototype.slice.call(grid.children);
+  for (var i = cards.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+  }
+  cards.forEach(function(c){ grid.appendChild(c); });
+}
+document.getElementById("shuffleBtn").addEventListener("click", function(){
+  shuffleGrid(grid6);
+  shuffleGrid(grid7);
+  document.querySelectorAll(".fc").forEach(function(c){ c.classList.remove("flipped"); });
+});
+document.getElementById("allFrontBtn").addEventListener("click", function(){
+  document.querySelectorAll(".fc").forEach(function(c){ c.classList.remove("flipped"); });
+});
+document.getElementById("allBackBtn").addEventListener("click", function(){
+  document.querySelectorAll(".fc").forEach(function(c){ c.classList.add("flipped"); });
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  document.querySelectorAll(".fc.learned").forEach(function(c){
+    c.classList.remove("learned");
+    var b = c.querySelector(".learn-btn");
+    b.setAttribute("aria-pressed", "false");
+    b.querySelector(".box").textContent = "";
+  });
+  updateProgress();
+});
+
+updateProgress();
+</script>
+</body>
+</html>
