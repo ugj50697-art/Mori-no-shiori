@@ -365,7 +365,7 @@
   <header class="hero">
     <span class="hero-badge">英語 ・ 試験範囲フラッシュカード</span>
     <h1><span class="en l6">Seeds for Future Generations</span> / <span class="en l7">Over the Wall</span><br />英単語フラッシュカード</h1>
-    <p class="hero-sub">Lesson 6（24語）＋ Lesson 7（16語）＝ 全40語。発音記号の横にカタカナの読み方つきだよ。</p>
+    <p class="hero-sub">Lesson 6（44語）＋ Lesson 7（36語）＝ 全80語。発音記号の横にカタカナの読み方つきだよ。</p>
     <div class="hero-howto">
       <b>使い方：</b> カードをタップすると裏返って、意味と本文の例文が出るよ。表の 🔊 で単語の発音、裏の「🔊 例文を聞く」で英文まるごと聞けるよ。聞いてから声に出して真似してみよう。覚えたら下の「覚えた」ボタンを押そう。電車の中でも片手でできるよ。
     </div>
@@ -373,8 +373,8 @@
 
   <div class="controls" aria-label="学習コントロール">
     <div class="progress-row">
-      <div class="progress-num"><span id="doneCount">0</span> <small>/ 40 覚えた</small></div>
-      <div class="progress-track" role="progressbar" aria-label="覚えた割合" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progressBar">
+      <div class="progress-num"><span id="doneCount">0</span> <small>/ 80 覚えた</small></div>
+      <div class="progress-track" role="progressbar" aria-label="覚えた割合" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0" id="progressBar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="progress-msg" id="progressMsg">まずは1枚めくってみよう！</div>
@@ -390,7 +390,7 @@
       </div>
     </div>
     <p class="voice-info" id="voiceInfo">🔊 音声：AIの自然な声（アメリカ英語・Ava）</p>
-    <div class="finish-banner" id="finishBanner">🎉 全40語コンプリート！ よくがんばったね。この調子でテストもばっちり！</div>
+    <div class="finish-banner" id="finishBanner">🎉 全80語コンプリート！ よくがんばったね。この調子でテストもばっちり！</div>
   </div>
 
   <section class="l6" id="lesson6">
@@ -400,7 +400,7 @@
         <h2><span class="en">Seeds for Future Generations</span></h2>
         <p>伝統野菜を未来につなぐ ― 京都・桂高校の京野菜部のお話（教科書 p.78–83）</p>
       </div>
-      <div class="sec-count" id="count6">0 / 24 覚えた</div>
+      <div class="sec-count" id="count6">0 / 44 覚えた</div>
     </div>
     <div class="grid" id="grid6"></div>
   </section>
@@ -413,7 +413,7 @@
         <p>アートで世界をつなぐ ― 壁画アーティスト、ミヤザキケンスケさんのお話（教科書 p.92–95）</p>
         <p class="sec-note">※ 今回のカードは Part 1–2（p.94–95）の範囲です。shine / nighttime は p.93 の新出語です。</p>
       </div>
-      <div class="sec-count" id="count7">0 / 16 覚えた</div>
+      <div class="sec-count" id="count7">0 / 36 覚えた</div>
     </div>
     <div class="grid" id="grid7"></div>
   </section>
@@ -449,7 +449,27 @@ var LESSON6 = [
  {w:"confident", ipa:"/ˈkɑːnfɪdənt/", kana:"カンフィデント", m:"自信に満ちた", ex:"I feel more confident.", ja:"もっと自信が持てる"},
  {w:"connected", ipa:"/kəˈnektɪd/", kana:"コネクティッド", m:"つながっている", ex:"Getting more connected to our community.", ja:"地域とのつながりが深まる"},
  {w:"community", ipa:"/kəˈmjuːnəti/", kana:"コミュニティー", m:"地域社会", ex:"Our community.", ja:"私たちの地域社会"},
- {w:"invaluable", ipa:"/ɪnˈvæljuəbl/", kana:"インヴァリュアブル", m:"非常に貴重な", ex:"An invaluable experience for us.", ja:"私たちにとって非常に貴重な経験"}
+ {w:"invaluable", ipa:"/ɪnˈvæljuəbl/", kana:"インヴァリュアブル", m:"非常に貴重な", ex:"An invaluable experience for us.", ja:"私たちにとって非常に貴重な経験"},
+ {w:"various", ipa:"/ˈveriəs/", kana:"ヴェアリアス", m:"さまざまな", ex:"The whole process of growing various vegetables.", ja:"さまざまな野菜を育てる全体の過程"},
+ {w:"local", ipa:"/ˈloʊkl/", kana:"ロウカル", m:"地元の", ex:"We collect their seeds from local farmers.", ja:"地元の農家から種を集めます"},
+ {w:"following", ipa:"/ˈfɑːloʊɪŋ/", kana:"ファロウイング", m:"次の", ex:"The best seeds for the following year.", ja:"次の年のための一番良い種"},
+ {w:"whole", ipa:"/hoʊl/", kana:"ホウル", m:"全体の", ex:"I really enjoy the whole process.", ja:"全体の過程が本当に楽しい"},
+ {w:"include", ipa:"/ɪnˈkluːd/", kana:"インクルード", m:"含む", ex:"Recipes that include kyo-yasai.", ja:"京野菜を使った（京野菜を含む）レシピ"},
+ {w:"experience", ipa:"/ɪkˈspɪriəns/", kana:"イクスピリアンス", m:"経験", ex:"An invaluable experience for us.", ja:"私たちにとって非常に貴重な経験"},
+ {w:"delicious", ipa:"/dɪˈlɪʃəs/", kana:"ディリシャス", m:"おいしい", ex:"They taste delicious.", ja:"とてもおいしい味がする"},
+ {w:"childhood", ipa:"/ˈtʃaɪldhʊd/", kana:"チャイルドフッド", m:"子どもの頃", ex:"I have liked kyo-yasai since childhood.", ja:"子どもの頃から京野菜が好きでした"},
+ {w:"shape", ipa:"/ʃeɪp/", kana:"シェイプ", m:"形", ex:"They come in unique shapes.", ja:"独特な形をしている"},
+ {w:"future", ipa:"/ˈfjuːtʃər/", kana:"フューチャー", m:"未来", ex:"Will we be able to eat these vegetables in the future?", ja:"将来もこの野菜を食べられるだろうか"},
+ {w:"wonder", ipa:"/ˈwʌndər/", kana:"ワンダー", m:"～かなと思う", ex:"I wonder if we'll be able to eat these vegetables.", ja:"この野菜を食べられるのかなと思う"},
+ {w:"product", ipa:"/ˈprɑːdʌkt/", kana:"プロダクト", m:"製品", ex:"We also make products.", ja:"私たちは製品も作ります"},
+ {w:"sell", ipa:"/sel/", kana:"セル", m:"売る", ex:"We sell the vegetables directly to the local people.", ja:"地元の人に野菜を直接売ります"},
+ {w:"taste", ipa:"/teɪst/", kana:"テイスト", m:"味がする", ex:"They tell us our vegetables taste delicious.", ja:"私たちの野菜はおいしいと言ってくれます"},
+ {w:"cook", ipa:"/kʊk/", kana:"クック", m:"料理する", ex:"Good ways to cook kyo-yasai.", ja:"京野菜のおいしい料理法"},
+ {w:"speaker", ipa:"/ˈspiːkər/", kana:"スピーカー", m:"話す人、発表者", ex:"The next speaker is Renka.", ja:"次の発表者はRenkaです"},
+ {w:"unique", ipa:"/juˈniːk/", kana:"ユニーク", m:"独特の", ex:"They come in vivid colors and unique shapes.", ja:"鮮やかな色と独特な形をしている"},
+ {w:"round", ipa:"/raʊnd/", kana:"ラウンド", m:"丸い", ex:"It has a round shape.", ja:"丸い形をしている"},
+ {w:"able", ipa:"/ˈeɪbl/", kana:"エイブル", m:"（be able to ～）～できる", ex:"We'll be able to eat these vegetables.", ja:"この野菜を食べることができる"},
+ {w:"grow", ipa:"/ɡroʊ/", kana:"グロウ", m:"育てる、育つ", ex:"We grow them.", ja:"私たちはそれらを育てます"}
 ];
 var LESSON7 = [
  {w:"shine", ipa:"/ʃaɪn/", kana:"シャイン", m:"輝く", note:"p.93の新出語です（この範囲の本文には例文がありません）。"},
@@ -467,7 +487,27 @@ var LESSON7 = [
  {w:"erase", ipa:"/ɪˈreɪs/", kana:"イレイス", m:"消す", ex:"I had to erase it.", ja:"それを消さなければならなかった"},
  {w:"scare", ipa:"/sker/", kana:"スケア", m:"怖がらせる", ex:"It scared the children.", ja:"子どもたちを怖がらせた"},
  {w:"delighted", ipa:"/dɪˈlaɪtɪd/", kana:"ディライティッド", m:"とても喜んでいる", ex:"The children looked so delighted.", ja:"子どもたちはとても喜んでいた"},
- {w:"launch", ipa:"/lɔːntʃ/", kana:"ローンチ", m:"始まり、開始", ex:"The launch of the \"Over the Wall\" project.", ja:"「Over the Wall」プロジェクトの始まり"}
+ {w:"launch", ipa:"/lɔːntʃ/", kana:"ローンチ", m:"始まり、開始", ex:"The launch of the \"Over the Wall\" project.", ja:"「Over the Wall」プロジェクトの始まり"},
+ {w:"vacation", ipa:"/veɪˈkeɪʃn/", kana:"ヴェイケイション", m:"休暇", ex:"During a spring vacation.", ja:"春休みの間に"},
+ {w:"spent", ipa:"/spent/", kana:"スペント", m:"過ごした（spend の過去形）", ex:"I spent every day drawing pictures.", ja:"毎日絵を描いて過ごしました"},
+ {w:"discover", ipa:"/dɪˈskʌvər/", kana:"ディスカヴァー", m:"発見する、気づく", ex:"When I first discovered art can connect people.", ja:"アートが人々をつなぐと初めて気づいた時"},
+ {w:"huge", ipa:"/hjuːdʒ/", kana:"ヒュージ", m:"巨大な", ex:"I drew a huge dragon.", ja:"巨大なドラゴンを描きました"},
+ {w:"favorite", ipa:"/ˈfeɪvərɪt/", kana:"フェイヴァリット", m:"お気に入りの", ex:"I drew their favorite animals.", ja:"子どもたちのお気に入りの動物を描きました"},
+ {w:"decide", ipa:"/dɪˈsaɪd/", kana:"ディサイド", m:"決める", ex:"I decided to draw murals.", ja:"壁画を描くことに決めました"},
+ {w:"classmate", ipa:"/ˈklæsmeɪt/", kana:"クラスメイト", m:"同級生", ex:"My classmates were far better than me.", ja:"同級生は私よりずっと上手でした"},
+ {w:"change", ipa:"/tʃeɪndʒ/", kana:"チェインジ", m:"変える", ex:"I wanted to change myself.", ja:"自分を変えたかった"},
+ {w:"visit", ipa:"/ˈvɪzɪt/", kana:"ヴィジット", m:"訪ねる", ex:"I visited relatives in Belgium.", ja:"ベルギーの親戚を訪ねました"},
+ {w:"language", ipa:"/ˈlæŋɡwɪdʒ/", kana:"ラングウィッジ", m:"言語、言葉", ex:"I couldn't speak the local language.", ja:"現地の言葉を話せませんでした"},
+ {w:"ask", ipa:"/æsk/", kana:"アスク", m:"尋ねる", ex:"I asked them what they wanted on the wall.", ja:"壁に何がほしいか子どもたちに尋ねました"},
+ {w:"try", ipa:"/traɪ/", kana:"トライ", m:"試す", ex:"I went to Kenya to try something new.", ja:"何か新しいことを試すためにケニアへ行きました"},
+ {w:"create", ipa:"/kriˈeɪt/", kana:"クリエイト", m:"作り出す", ex:"I created a mural for a school.", ja:"学校のために壁画を作りました"},
+ {w:"through", ipa:"/θruː/", kana:"スルー", m:"～を通して", ex:"Through this experience, I decided to draw murals.", ja:"この経験を通して、壁画を描くことに決めました"},
+ {w:"animal", ipa:"/ˈænɪml/", kana:"アニマル", m:"動物", ex:"I drew their favorite animals.", ja:"お気に入りの動物を描きました"},
+ {w:"wall", ipa:"/wɔːl/", kana:"ウォール", m:"壁", ex:"What they wanted on the wall.", ja:"壁に何がほしいか"},
+ {w:"children", ipa:"/ˈtʃɪldrən/", kana:"チルドレン", m:"子どもたち（child の複数形）", ex:"The children looked so delighted.", ja:"子どもたちはとても喜んでいました"},
+ {w:"first", ipa:"/fɜːrst/", kana:"ファースト", m:"初めて、最初に", ex:"When I first discovered it.", ja:"初めてそれに気づいた時"},
+ {w:"spring", ipa:"/sprɪŋ/", kana:"スプリング", m:"春", ex:"During a spring vacation.", ja:"春休みの間に"},
+ {w:"better", ipa:"/ˈbetər/", kana:"ベター", m:"より上手な、より良い", ex:"They were far better than me.", ja:"彼らは私よりずっと上手でした"}
 ];
 
 function esc(s){
@@ -656,7 +696,7 @@ var grid7 = document.getElementById("grid7");
 LESSON6.forEach(function(item, i){ grid6.appendChild(buildCard(item, "L6", i+1)); });
 LESSON7.forEach(function(item, i){ grid7.appendChild(buildCard(item, "L7", i+1)); });
 
-var TOTAL = 40;
+var TOTAL = 80;
 function countLearned(lesson){
   var sel = lesson ? '.fc.learned[data-lesson="' + lesson + '"]' : ".fc.learned";
   return document.querySelectorAll(sel).length;
@@ -666,15 +706,15 @@ function updateProgress(){
   document.getElementById("doneCount").textContent = done;
   document.getElementById("progressFill").style.width = (done / TOTAL * 100) + "%";
   document.getElementById("progressBar").setAttribute("aria-valuenow", done);
-  document.getElementById("count6").textContent = countLearned("L6") + " / 24 覚えた";
-  document.getElementById("count7").textContent = countLearned("L7") + " / 16 覚えた";
+  document.getElementById("count6").textContent = countLearned("L6") + " / 44 覚えた";
+  document.getElementById("count7").textContent = countLearned("L7") + " / 36 覚えた";
   var msg = document.getElementById("progressMsg");
   if (done === 0) msg.textContent = "まずは1枚めくってみよう！";
-  else if (done < 10) msg.textContent = "いいスタート！その調子 👍";
-  else if (done < 20) msg.textContent = "半分が見えてきたよ！";
-  else if (done < 30) msg.textContent = "折り返し地点を通過！";
-  else if (done < 40) msg.textContent = "ゴールまであと少し！";
-  else msg.textContent = "全40語クリア！🎉";
+  else if (done < 20) msg.textContent = "いいスタート！その調子 👍";
+  else if (done < 40) msg.textContent = "半分が見えてきたよ！";
+  else if (done < 60) msg.textContent = "折り返し地点を通過！";
+  else if (done < 80) msg.textContent = "ゴールまであと少し！";
+  else msg.textContent = "全80語クリア！🎉";
   document.getElementById("finishBanner").classList.toggle("show", done === TOTAL);
 }
 
