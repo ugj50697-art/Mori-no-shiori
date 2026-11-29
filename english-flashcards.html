@@ -389,7 +389,7 @@
         <a class="jump-l7" href="#lesson7">Lesson 7 へ</a>
       </div>
     </div>
-    <p class="voice-info" id="voiceInfo"></p>
+    <p class="voice-info" id="voiceInfo">🔊 音声：AIの自然な声（アメリカ英語・Ava）</p>
     <div class="finish-banner" id="finishBanner">🎉 全40語コンプリート！ よくがんばったね。この調子でテストもばっちり！</div>
   </div>
 
@@ -535,7 +535,7 @@ function buildCard(item, lesson, num){
   var speakBtn = fc.querySelector(".speak-btn");
   speakBtn.addEventListener("click", function(ev){
     ev.stopPropagation();
-    speak(item.w, 0.9);
+    playClip(clipPath(lesson, num, "w"), item.w, 0.9, null);
   });
   speakBtn.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
 
@@ -547,9 +547,7 @@ function buildCard(item, lesson, num){
     btn.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
     btn.addEventListener("click", function(ev){
       ev.stopPropagation();
-      btn.classList.add("playing");
-      btn.textContent = "🔊 再生中…";
-      speak(sentences[idx], 0.85, btn);
+      playClip(clipPath(lesson, num, idx === 0 ? "ex" : "ex2"), sentences[idx], 0.85, btn);
     });
   });
 
@@ -564,7 +562,42 @@ function buildCard(item, lesson, num){
   return fc;
 }
 
-// ---- 声の選び方 ----
+// ---- 録音ずみの音声（audio フォルダの MP3。AI の自然な声 Ava で作成） ----
+// 例：audio/L6-01-w.mp3（単語）、audio/L6-01-ex.mp3（例文）、audio/L6-15-ex2.mp3（2つめの例文）
+// 音声ファイルが読めないときだけ、ブラウザの読み上げ（下の speak）に切りかえる
+var currentAudio = null;
+function clipPath(lesson, num, kind){
+  return "audio/" + lesson + "-" + (num < 10 ? "0" : "") + num + "-" + kind + ".mp3";
+}
+function stopAll(){
+  if (currentAudio){ currentAudio.pause(); currentAudio = null; }
+  try{ if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  resetExBtns();
+}
+function playClip(src, text, rate, btn){
+  stopAll();
+  if (btn){ btn.classList.add("playing"); btn.textContent = "🔊 再生中…"; }
+  var a = new Audio(src);
+  var fellBack = false;
+  function done(){ if (btn){ btn.classList.remove("playing"); btn.textContent = "🔊 例文を聞く"; } }
+  function fallback(){
+    if (fellBack) return;
+    fellBack = true;
+    if (currentAudio === a) currentAudio = null;
+    speak(text, rate, btn);
+  }
+  a.onended = function(){ if (currentAudio === a) currentAudio = null; done(); };
+  a.onerror = fallback;
+  currentAudio = a;
+  var p = a.play();
+  if (p && p.catch) p.catch(function(err){
+    // 別のボタンを押して止めた場合（AbortError）は何もしない
+    if (err && err.name === "AbortError") return;
+    fallback();
+  });
+}
+
+// ---- 声の選び方（音声ファイルが使えないときの予備） ----
 // ブラウザに入っている英語の声のうち、いちばん自然に聞こえるものを選ぶ。
 // （Edge の「Natural」、Chrome の「Google」、iPhone の Samantha などは人の声に近い）
 var VOICE = null;
@@ -587,8 +620,6 @@ function pickVoice(){
     if (!en.length) return;
     en.sort(function(a, b){ return voiceScore(b) - voiceScore(a); });
     VOICE = en[0];
-    var info = document.getElementById("voiceInfo");
-    if (info) info.textContent = "🔊 使っている声：" + VOICE.name;
   }catch(e){}
 }
 if ("speechSynthesis" in window){
