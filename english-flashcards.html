@@ -65,6 +65,7 @@
     font-size:.88rem; font-weight:700; color:var(--green-dark); text-decoration:none;
   }
   .back-link:hover{text-decoration:underline;}
+  .voice-info{margin-top:10px; font-size:.78rem; font-weight:700; color:var(--ink-soft);}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -308,6 +309,16 @@
   .ex-en .hl{color:var(--green-dark); text-decoration:underline; text-underline-offset:3px;}
   .l7 .ex-en .hl{color:var(--coral-dark);}
   .ex-ja{font-size:.92rem; font-weight:700; color:var(--ink-soft); margin:0 0 8px;}
+  .ex-item{margin-bottom:2px;}
+  .ex-actions{margin:3px 0 5px;}
+  .ex-speak-btn{
+    border:2px solid var(--line); background:var(--bg-soft); color:var(--ink);
+    border-radius:999px; font-weight:900; font-size:.84rem; padding:4px 14px;
+    min-height:38px; display:inline-flex; align-items:center; gap:6px;
+    box-shadow:var(--shadow-sm);
+  }
+  .ex-speak-btn:active{transform:scale(.97);}
+  .ex-speak-btn.playing{background:var(--gold); border-color:var(--gold); color:#3a2a05;}
   .ex-note{
     font-size:.9rem; font-weight:700; color:var(--ink-soft);
     background:var(--bg-soft); border-radius:12px; padding:10px 12px; margin-top:4px;
@@ -356,7 +367,7 @@
     <h1><span class="en l6">Seeds for Future Generations</span> / <span class="en l7">Over the Wall</span><br />英単語フラッシュカード</h1>
     <p class="hero-sub">Lesson 6（24語）＋ Lesson 7（16語）＝ 全40語。発音記号の横にカタカナの読み方つきだよ。</p>
     <div class="hero-howto">
-      <b>使い方：</b> カードをタップすると裏返って、意味と本文の例文が出るよ。読めたら 🔊 で発音チェック、覚えたら下の「覚えた」ボタンを押そう。電車の中でも片手でできるよ。
+      <b>使い方：</b> カードをタップすると裏返って、意味と本文の例文が出るよ。表の 🔊 で単語の発音、裏の「🔊 例文を聞く」で英文まるごと聞けるよ。聞いてから声に出して真似してみよう。覚えたら下の「覚えた」ボタンを押そう。電車の中でも片手でできるよ。
     </div>
   </header>
 
@@ -378,6 +389,7 @@
         <a class="jump-l7" href="#lesson7">Lesson 7 へ</a>
       </div>
     </div>
+    <p class="voice-info" id="voiceInfo"></p>
     <div class="finish-banner" id="finishBanner">🎉 全40語コンプリート！ よくがんばったね。この調子でテストもばっちり！</div>
   </div>
 
@@ -407,7 +419,7 @@
   </section>
 
   <footer>
-    <p>カードの例文は教科書本文から取っています。何周もめくって、声に出して覚えよう！</p>
+    <p>カードの例文は教科書本文から取っています。裏の「例文を聞く」で音声を聞いて、何周もめくって、声に出して覚えよう！</p>
     <p><a class="back-link" href="index.html">← 森のしおりへ戻る</a></p>
   </footer>
 </div>
@@ -486,12 +498,10 @@ function buildCard(item, lesson, num){
   backInner += '<div class="face-top"><span class="card-no">' + lesson + "-" + num + '</span><span class="done-badge">✓ 覚えた</span></div>';
   backInner += '<div class="meaning">' + esc(item.m) + '</div>';
   if (item.ex){
-    backInner += '<div class="ex-label">本文の例文</div>';
-    backInner += '<p class="ex-en">' + highlight(item.ex, item.w) + '</p>';
-    backInner += '<p class="ex-ja">' + esc(item.ja) + '</p>';
+    backInner += '<div class="ex-label">本文の例文 ・ 🔊で聞けるよ</div>';
+    backInner += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex, item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja) + '</p></div>';
     if (item.ex2){
-      backInner += '<p class="ex-en">' + highlight(item.ex2, item.w) + '</p>';
-      backInner += '<p class="ex-ja">' + esc(item.ja2) + '</p>';
+      backInner += '<div class="ex-item"><p class="ex-en">' + highlight(item.ex2, item.w) + '</p><div class="ex-actions"><button class="ex-speak-btn" type="button" aria-label="例文を音声で聞く">🔊 例文を聞く</button></div><p class="ex-ja">' + esc(item.ja2) + '</p></div>';
     }
   } else if (item.note){
     backInner += '<div class="ex-note">' + esc(item.note) + '</div>';
@@ -525,7 +535,22 @@ function buildCard(item, lesson, num){
   var speakBtn = fc.querySelector(".speak-btn");
   speakBtn.addEventListener("click", function(ev){
     ev.stopPropagation();
-    speak(item.w);
+    speak(item.w, 0.9);
+  });
+  speakBtn.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
+
+  var sentences = [];
+  if (item.ex) sentences.push(item.ex);
+  if (item.ex2) sentences.push(item.ex2);
+  var exBtns = fc.querySelectorAll(".ex-speak-btn");
+  exBtns.forEach(function(btn, idx){
+    btn.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      btn.classList.add("playing");
+      btn.textContent = "🔊 再生中…";
+      speak(sentences[idx], 0.85, btn);
+    });
   });
 
   var learnBtn = fc.querySelector(".learn-btn");
@@ -539,13 +564,58 @@ function buildCard(item, lesson, num){
   return fc;
 }
 
-function speak(text){
+// ---- 声の選び方 ----
+// ブラウザに入っている英語の声のうち、いちばん自然に聞こえるものを選ぶ。
+// （Edge の「Natural」、Chrome の「Google」、iPhone の Samantha などは人の声に近い）
+var VOICE = null;
+function voiceScore(v){
+  var n = v.name, s = 0;
+  if (/natural|neural/i.test(n)) s += 10;
+  if (/online/i.test(n)) s += 3;
+  if (/premium|enhanced/i.test(n)) s += 8;
+  if (/google/i.test(n)) s += 6;
+  if (/samantha|ava|allison|susan|zoe|evan|nathan|nicky|aaron/i.test(n)) s += 5;
+  if (/aria|jenny|guy|ana|michelle|emma|brian|andrew|christopher|eric|roger|steffan/i.test(n)) s += 2;
+  if (/^en[-_]US/i.test(v.lang)) s += 2;
+  if (/david|zira|mark|fred|albert|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|superstar|wobble|grandma|grandpa|rocko|shelley|eddy|flo|reed|sandy/i.test(n)) s -= 6;
+  return s;
+}
+function pickVoice(){
+  try{
+    if (!("speechSynthesis" in window)) return;
+    var en = window.speechSynthesis.getVoices().filter(function(v){ return /^en/i.test(v.lang); });
+    if (!en.length) return;
+    en.sort(function(a, b){ return voiceScore(b) - voiceScore(a); });
+    VOICE = en[0];
+    var info = document.getElementById("voiceInfo");
+    if (info) info.textContent = "🔊 使っている声：" + VOICE.name;
+  }catch(e){}
+}
+if ("speechSynthesis" in window){
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+// 読み上げ。btn（例文のボタン）は、読み終わったら元の表示に戻す
+function resetExBtns(){
+  document.querySelectorAll(".ex-speak-btn.playing").forEach(function(b){
+    b.classList.remove("playing");
+    b.textContent = "🔊 例文を聞く";
+  });
+}
+function speak(text, rate, btn){
   try{
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
+    resetExBtns();
+    if (btn){ btn.classList.add("playing"); btn.textContent = "🔊 再生中…"; }
+    if (!VOICE) pickVoice();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = 0.9;
+    if (VOICE){ u.voice = VOICE; u.lang = VOICE.lang; } else { u.lang = "en-US"; }
+    u.rate = rate || 0.9;
+    u.onend = u.onerror = function(){
+      if (btn){ btn.classList.remove("playing"); btn.textContent = "🔊 例文を聞く"; }
+    };
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
