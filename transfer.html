@@ -265,6 +265,15 @@
       .line-badge { color: #fff; font-weight: 900; font-size: 0.8rem; border-radius: 8px; padding: 3px 10px; }
       .fineprint { color: var(--sub); font-size: 0.83rem; }
       .fineprint a { color: var(--accent); font-weight: 700; }
+      .ext-box { margin-top: 14px; padding: 14px; border: 2px dashed var(--line); border-radius: 14px; background: var(--bg-soft); }
+      .ext-title { font-weight: 900; margin: 0 0 2px; }
+      .ext-sub { color: var(--sub); font-size: 0.85rem; margin: 0 0 10px; }
+      .ext-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ext-btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 2.75rem; padding: 8px 10px; border-radius: 12px; font-weight: 900; font-size: 0.95rem; text-decoration: none; color: #fff; }
+      .ext-yahoo { background: #d6002b; }
+      .ext-google { background: #1a73e8; }
+      .ext-btn:hover { filter: brightness(1.08); }
+      @media (max-width: 380px) { .ext-btns { grid-template-columns: 1fr; } }
       footer { color: var(--sub); font-size: 0.83rem; margin-top: 4px; }
       footer a { color: var(--accent); font-weight: 700; }
       @media (max-width: 430px) {
@@ -776,6 +785,27 @@
         html += "</ul>";
         var xfText = r.transfers.map(function (t) { return t.name + t.min + "分"; }).join("・");
         html += '<p class="fineprint">※ 時刻は目安です（実際の発車時刻ではありません）。乗車' + r.ride + "分" + (r.transfers.length ? "＋乗り換え（" + xfText + "）" : "") + "で計算しています。</p>";
+        // 本当の発車・到着時刻を調べる（選んだ駅と出発時刻を引き継ぐ）
+        var fromName = dispFrom.name, toName = dispTo.name;
+        var Y = dep.getFullYear(), Mo = dep.getMonth() + 1, D = dep.getDate(), H = dep.getHours(), Mi = dep.getMinutes();
+        // Yahoo!で同じ名前の別の駅にならないように（大町は広島県が先に出てしまう）
+        var YAHOO_NAME = { "大町": "大町(千葉県)" };
+        var yahooUrl = "https://transit.yahoo.co.jp/search/result?from=" + encodeURIComponent(YAHOO_NAME[fromName] || fromName)
+          + "&to=" + encodeURIComponent(YAHOO_NAME[toName] || toName)
+          + "&y=" + Y + "&m=" + pad2(Mo) + "&d=" + pad2(D) + "&hh=" + pad2(H)
+          + "&m1=" + Math.floor(Mi / 10) + "&m2=" + (Mi % 10) + "&type=1&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1";
+        var gFrom = LINES[dispFromLine].name + " " + fromName + "駅";
+        var gTo = LINES[dispToLine].name + " " + toName + "駅";
+        var gTime = Math.floor(Date.UTC(Y, Mo - 1, D, H, Mi) / 1000); // 日本時間をそのまま秒にしたもの
+        var googleUrl = "https://www.google.com/maps/dir/" + encodeURIComponent(gFrom) + "/" + encodeURIComponent(gTo)
+          + "/data=!4m6!4m5!2m3!6e0!7e2!8j" + gTime + "!3e3";
+        html += '<div class="ext-box">'
+          + '<p class="ext-title">🕒 本当の発車時刻を調べる</p>'
+          + '<p class="ext-sub">' + esc(fromName) + " → " + esc(toName) + "・" + Mo + "月" + D + "日 " + fmtTime(dep) + " 出発で開きます</p>"
+          + '<div class="ext-btns">'
+          + '<a class="ext-btn ext-yahoo" href="' + yahooUrl + '" target="_blank" rel="noopener">Yahoo!乗換案内で見る</a>'
+          + '<a class="ext-btn ext-google" href="' + googleUrl + '" target="_blank" rel="noopener">Googleマップで見る</a>'
+          + "</div></div>";
         box.innerHTML = html;
       }
 
