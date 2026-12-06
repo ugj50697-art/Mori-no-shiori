@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>電車の乗り換え検索 ― 森のしおり</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+    </style>
+    <style>
+      :root {
+        --bg: #eaf6e2;
+        --bg-soft: #f4faef;
+        --card: #ffffff;
+        --ink: #1e2b1c;
+        --sub: #50624c;
+        --line: #cbdfc0;
+        --accent: #35702c;
+        --accent-ink: #ffffff;
+        --hokuso: #0077c8;
+        --hokuso-soft: #e2f2fc;
+        --musashino: #e06f10;
+        --musashino-soft: #fdeeda;
+        --warn-bg: #fff7e0;
+        --shadow: 0 2px 10px rgba(46, 84, 38, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1a10;
+          --bg-soft: #16241a;
+          --card: #1b2a1e;
+          --ink: #e9f3e5;
+          --sub: #a7bda0;
+          --line: #33473a;
+          --accent: #7cc46f;
+          --accent-ink: #0f1f0d;
+          --hokuso: #4db2ef;
+          --hokuso-soft: #14344a;
+          --musashino: #f59a45;
+          --musashino-soft: #453014;
+          --warn-bg: #3a3319;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        font-weight: 500;
+        line-height: 1.7;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+      h1 { font-size: 1.65rem; font-weight: 900; margin: 4px 0 6px; letter-spacing: 0.02em; }
+      h2 { font-size: 1.15rem; font-weight: 900; margin: 0 0 10px; }
+      p { margin: 0 0 10px; }
+      .back-top { display: inline-block; color: var(--accent); font-weight: 700; font-size: 0.9rem; text-decoration: none; margin-bottom: 6px; }
+      .back-top:hover { text-decoration: underline; }
+      .lead { color: var(--sub); font-size: 0.95rem; margin-bottom: 18px; }
+      .lead strong { color: var(--ink); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 18px 16px;
+        margin-bottom: 18px;
+      }
+      .field-label { display: block; font-weight: 700; font-size: 0.9rem; margin: 0 0 6px; }
+      select, input[type="time"] {
+        width: 100%;
+        font: inherit;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--bg-soft);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        appearance: none;
+      }
+      select:focus, input[type="time"]:focus, button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .route-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; }
+      .swap-btn {
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--accent);
+        font-size: 1.25rem;
+        cursor: pointer;
+        align-self: center;
+        margin-bottom: 2px;
+      }
+      .time-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-top: 14px; }
+      .now-btn {
+        font: inherit; font-weight: 700;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      .search-btn {
+        width: 100%;
+        margin-top: 16px;
+        font: inherit; font-size: 1.1rem; font-weight: 900;
+        background: var(--accent); color: var(--accent-ink);
+        border: none; border-radius: 14px;
+        padding: 13px;
+        cursor: pointer;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        font: inherit; font-size: 0.88rem; font-weight: 700;
+        border: 2px solid var(--line);
+        background: var(--bg-soft);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        min-height: 2.75rem;
+      }
+      .chip:hover { border-color: var(--accent); }
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .summary .box {
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 6px;
+        text-align: center;
+      }
+      .summary .num { font-size: 1.2rem; font-weight: 900; display: block; line-height: 1.3; }
+      .summary .cap { font-size: 0.75rem; color: var(--sub); font-weight: 700; }
+      .big-time { font-size: 1.35rem; font-weight: 900; text-align: center; margin-bottom: 4px; }
+      .big-time .arrow { color: var(--sub); margin: 0 6px; }
+      .big-sub { text-align: center; color: var(--sub); font-size: 0.88rem; margin-bottom: 16px; }
+      /* route timeline */
+      .tl { list-style: none; margin: 0; padding: 0; }
+      .tl li { position: relative; padding: 0 0 0 30px; }
+      .tl .dot {
+        position: absolute; left: 5px; top: 8px;
+        width: 13px; height: 13px; border-radius: 50%;
+        background: var(--card); border: 3px solid var(--sub);
+        z-index: 1;
+      }
+      .tl .rail {
+        position: absolute; left: 11px; top: 24px; bottom: -4px;
+        width: 3px; border-radius: 2px;
+      }
+      .tl li:last-child .rail { display: none; }
+      .rail-h { background: var(--hokuso); }
+      .rail-m { background: var(--musashino); }
+      .rail-x { background: repeating-linear-gradient(var(--sub) 0 5px, transparent 5px, transparent 10px); }
+      .st-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .st-time { font-weight: 900; font-size: 1.05rem; min-width: 3.4em; }
+      .st-name { font-weight: 900; font-size: 1.08rem; }
+      .code {
+        font-size: 0.72rem; font-weight: 900;
+        border-radius: 6px; padding: 1px 6px;
+        color: #fff; letter-spacing: 0.03em;
+      }
+      .code-h { background: var(--hokuso); }
+      .code-m { background: var(--musashino); }
+      .st-note { color: var(--sub); font-size: 0.85rem; }
+      .leg {
+        margin: 6px 0 14px;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+      }
+      .leg-h { background: var(--hokuso-soft); }
+      .leg-m { background: var(--musashino-soft); }
+      .leg .leg-title { font-weight: 900; }
+      .leg details { margin-top: 6px; }
+      .leg summary { cursor: pointer; font-weight: 700; color: var(--sub); padding: 4px 0; }
+      .leg .stops { color: var(--sub); font-size: 0.88rem; padding: 4px 0 2px; }
+      .transfer-note {
+        margin: 6px 0 14px;
+        background: var(--warn-bg);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+      }
+      .error-msg { font-weight: 700; text-align: center; padding: 8px 0; }
+      .guide-grid { display: grid; gap: 10px; }
+      .guide-item { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.93rem; }
+      .guide-item .t { font-weight: 900; display: block; margin-bottom: 2px; }
+      .stations { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+      .stations li { break-inside: avoid; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 0.92rem; display: flex; align-items: center; gap: 7px; }
+      .stations .nm { font-weight: 700; }
+      .stations .xf { color: var(--sub); font-size: 0.78rem; }
+      .line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .line-badge { color: #fff; font-weight: 900; font-size: 0.8rem; border-radius: 8px; padding: 3px 10px; }
+      .fineprint { color: var(--sub); font-size: 0.83rem; }
+      .fineprint a { color: var(--accent); font-weight: 700; }
+      footer { color: var(--sub); font-size: 0.83rem; margin-top: 4px; }
+      footer a { color: var(--accent); font-weight: 700; }
+      @media (max-width: 430px) {
+        .summary { grid-template-columns: repeat(2, 1fr); }
+        .stations { columns: 1; }
+        .route-grid { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back-top" href="index.html">← 森のしおりへもどる</a>
+      <h1>🚃 電車の乗り換え検索</h1>
+      <p class="lead">
+        <strong>北総線</strong>と<strong>JR武蔵野線</strong>の乗り換え案内です。
+        出発駅と到着駅を選ぶだけで、東松戸駅での乗り換えも含めて、所要時間・運賃の目安・停車駅が分かります。
+        よく使う <strong>秋山駅 → 東松戸駅</strong> が最初から入っています。
+      </p>
+
+      <section class="card" aria-label="検索フォーム">
+        <div class="route-grid">
+          <div>
+            <label class="field-label" for="fromSel">出発駅</label>
+            <select id="fromSel"></select>
+          </div>
+          <button class="swap-btn" id="swapBtn" type="button" aria-label="出発駅と到着駅を入れ替える">⇅</button>
+          <div>
+            <label class="field-label" for="toSel">到着駅</label>
+            <select id="toSel"></select>
+          </div>
+        </div>
+        <div class="time-row">
+          <div>
+            <label class="field-label" for="timeInput">出発時刻</label>
+            <input type="time" id="timeInput" />
+          </div>
+          <button class="now-btn" id="nowBtn" type="button">今すぐ</button>
+        </div>
+        <button class="search-btn" id="searchBtn" type="button">🔍 検索する</button>
+        <div class="chips" aria-label="よく使う区間">
+          <button class="chip" type="button" data-from="h4" data-to="h5">秋山 → 東松戸</button>
+          <button class="chip" type="button" data-from="h4" data-to="m20">秋山 → 新松戸</button>
+          <button class="chip" type="button" data-from="h4" data-to="m25">秋山 → 西船橋</button>
+          <button class="chip" type="button" data-from="h4" data-to="h0">秋山 → 京成高砂</button>
+          <button class="chip" type="button" data-from="h5" data-to="m10">東松戸 → 南浦和</button>
+          <button class="chip" type="button" data-from="h8" data-to="h5">新鎌ヶ谷 → 東松戸</button>
+        </div>
+      </section>
+
+      <section class="card" id="resultCard" aria-label="検索結果" aria-live="polite">
+        <h2>検索結果</h2>
+        <div id="result"></div>
+      </section>
+
+      <section class="card" aria-label="東松戸駅での乗り換えガイド">
+        <h2>🚶 東松戸駅での乗り換えガイド</h2>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <span class="t">ホームの位置</span>
+            北総線のホームは、JR武蔵野線をまたぐ<strong>地上約20mの高架</strong>にあります。隣の秋山駅は地下駅なので、1駅のあいだで大きく景色が変わります。
+          </div>
+          <div class="guide-item">
+            <span class="t">乗り換えの目安</span>
+            ホーム間の移動は<strong>約4分</strong>が目安。エスカレーターとエレベーターがあります。この検索では、待ち時間も見込んで<strong>乗り換え8分</strong>で計算しています。
+          </div>
+          <div class="guide-item">
+            <span class="t">運賃について</span>
+            北総線とJRは会社が別のため、運賃は<strong>それぞれの区間ごとに合計</strong>されます。東松戸駅では改札を出ずに乗り換えられます。
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="北総線の駅一覧">
+        <div class="line-head">
+          <span class="line-badge" style="background: var(--hokuso);">北総線</span>
+          <h2 style="margin:0;">北総線の駅（京成高砂 ― 印旛日本医大）</h2>
+        </div>
+        <ul class="stations" id="hokusoStations"></ul>
+      </section>
+
+      <section class="card" aria-label="武蔵野線の駅一覧">
+        <div class="line-head">
+          <span class="line-badge" style="background: var(--musashino);">JR武蔵野線</span>
+          <h2 style="margin:0;">武蔵野線の駅（府中本町 ― 西船橋）</h2>
+        </div>
+        <ul class="stations" id="musashinoStations"></ul>
+      </section>
+
+      <footer>
+        <p>
+          ※ 所要時間は、実際の時刻表をもとにした<strong>普通列車（各駅停車）の目安</strong>です。特急・アクセス特急が停まる駅では、もっと速く着く場合があります。
+          運賃は2026年12月時点の大人運賃の目安で、実際の運賃と数十円前後する場合があります。出発前に各社の公式情報でご確認ください。
+        </p>
+        <p>
+          公式情報：
+          <a href="https://www.hokuso-railway.co.jp/railway/station/akiyama.html" target="_blank" rel="noopener">北総鉄道・秋山駅（時刻表・運賃検索）</a>／
+          <a href="https://www.hokuso-railway.co.jp/hokuso-railwaycms/wp-content/uploads/2025/12/weekday202512.pdf" target="_blank" rel="noopener">北総線・平日ダイヤ運行行路表（PDF）</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // ---- 駅データ（km・分は起点からの累計。分は実際の時刻表をもとにした目安） ----
+      // 北総線：京成高砂→印旛日本医大
+      var HOKUSO = [
+        { name: "京成高砂", code: "KS10", km: 0.0, min: 0, xf: "京成本線・金町線" },
+        { name: "新柴又", code: "HS01", km: 1.3, min: 3 },
+        { name: "矢切", code: "HS02", km: 3.2, min: 6 },
+        { name: "北国分", code: "HS03", km: 4.7, min: 8 },
+        { name: "秋山", code: "HS04", km: 6.2, min: 10 },
+        { name: "東松戸", code: "HS05", km: 7.5, min: 12, xf: "JR武蔵野線" },
+        { name: "松飛台", code: "HS06", km: 8.9, min: 14 },
+        { name: "大町", code: "HS07", km: 10.4, min: 16 },
+        { name: "新鎌ヶ谷", code: "HS08", km: 12.7, min: 19, xf: "京成松戸線・東武野田線" },
+        { name: "西白井", code: "HS09", km: 15.8, min: 21 },
+        { name: "白井", code: "HS10", km: 17.8, min: 24 },
+        { name: "小室", code: "HS11", km: 19.8, min: 26 },
+        { name: "千葉ニュータウン中央", code: "HS12", km: 23.8, min: 30 },
+        { name: "印西牧の原", code: "HS13", km: 28.5, min: 33 },
+        { name: "印旛日本医大", code: "HS14", km: 32.3, min: 37, xf: "成田スカイアクセス線方面" }
+      ];
+      // JR武蔵野線：府中本町→西船橋
+      var MUSASHINO = [
+        { name: "府中本町", code: "JM35", km: 0.0, min: 0, xf: "JR南武線" },
+        { name: "北府中", code: "JM34", km: 1.7, min: 2 },
+        { name: "西国分寺", code: "JM33", km: 3.9, min: 4, xf: "JR中央線" },
+        { name: "新小平", code: "JM32", km: 7.4, min: 8 },
+        { name: "新秋津", code: "JM31", km: 13.0, min: 13, xf: "西武池袋線（秋津駅）" },
+        { name: "東所沢", code: "JM30", km: 15.7, min: 16 },
+        { name: "新座", code: "JM29", km: 19.7, min: 20 },
+        { name: "北朝霞", code: "JM28", km: 22.8, min: 23, xf: "東武東上線（朝霞台駅）" },
+        { name: "西浦和", code: "JM27", km: 27.8, min: 28 },
+        { name: "武蔵浦和", code: "JM26", km: 29.8, min: 30, xf: "JR埼京線" },
+        { name: "南浦和", code: "JM25", km: 31.7, min: 33, xf: "JR京浜東北線" },
+        { name: "東浦和", code: "JM24", km: 35.4, min: 37 },
+        { name: "東川口", code: "JM23", km: 39.2, min: 40, xf: "埼玉高速鉄道線" },
+        { name: "南越谷", code: "JM22", km: 43.5, min: 44, xf: "東武スカイツリーライン（新越谷駅）" },
+        { name: "越谷レイクタウン", code: "JM21", km: 46.3, min: 48 },
+        { name: "吉川", code: "JM20", km: 48.2, min: 50 },
+        { name: "吉川美南", code: "JM19", km: 49.9, min: 52 },
+        { name: "新三郷", code: "JM18", km: 51.3, min: 54 },
+        { name: "三郷", code: "JM17", km: 53.4, min: 57 },
+        { name: "南流山", code: "JM16", km: 55.4, min: 59, xf: "つくばエクスプレス" },
+        { name: "新松戸", code: "JM15", km: 57.5, min: 62, xf: "JR常磐線・流鉄流山線" },
+        { name: "新八柱", code: "JM14", km: 61.6, min: 66, xf: "京成松戸線（八柱駅）" },
+        { name: "東松戸", code: "JM13", km: 64.0, min: 68, xf: "北総線" },
+        { name: "市川大野", code: "JM12", km: 65.9, min: 71 },
+        { name: "船橋法典", code: "JM11", km: 68.9, min: 74 },
+        { name: "西船橋", code: "JM10", km: 71.8, min: 77, xf: "JR総武線・京葉線・東西線・東葉高速線" }
+      ];
+      var LINES = {
+        h: { name: "北総線", short: "北総線", cls: "h", stations: HOKUSO, ends: ["京成高砂", "印旛日本医大"], train: "普通" },
+        m: { name: "JR武蔵野線", short: "武蔵野線", cls: "m", stations: MUSASHINO, ends: ["府中本町", "西船橋"], train: "普通（各駅停車）" }
+      };
+      var TRANSFER_MIN = 8; // 東松戸での乗り換え目安（移動約4分＋待ち時間）
+
+      // ---- 運賃の目安 ----
+      function hokusoFare(km) {
+        if (km <= 0) return 0;
+        if (km <= 3.0) return 190;
+        if (km <= 5.0) return 280;
+        if (km <= 7.0) return 340;
+        if (km <= 9.0) return 400;
+        if (km <= 11.0) return 460;
+        if (km <= 14.0) return 520;
+        if (km <= 16.5) return 580;
+        if (km <= 20.0) return 630;
+        if (km <= 23.0) return 670;
+        if (km <= 25.0) return 700;
+        if (km <= 29.0) return 730;
+        return 750;
+      }
+      function jrFare(km) { // 2026年3月改定後の幹線運賃（きっぷ）の目安
+        if (km <= 0) return 0;
+        if (km <= 3) return 160;
+        if (km <= 6) return 200;
+        if (km <= 10) return 210;
+        if (km <= 15) return 260;
+        if (km <= 20) return 350;
+        return Math.round((350 + (km - 20) * 17.82) / 10) * 10;
+      }
+      function fareFor(lineKey, km) { return lineKey === "h" ? hokusoFare(km) : jrFare(km); }
+
+      // ---- セレクト構築 ----
+      function stationId(lineKey, idx) { return lineKey + idx; }
+      function buildOptions(sel) {
+        ["h", "m"].forEach(function (lk) {
+          var g = document.createElement("optgroup");
+          g.label = LINES[lk].name;
+          LINES[lk].stations.forEach(function (st, i) {
+            var o = document.createElement("option");
+            o.value = stationId(lk, i);
+            o.textContent = st.name + "（" + st.code + "）";
+            g.appendChild(o);
+          });
+          sel.appendChild(g);
+        });
+      }
+      var fromSel = document.getElementById("fromSel");
+      var toSel = document.getElementById("toSel");
+      buildOptions(fromSel);
+      buildOptions(toSel);
+      fromSel.value = "h4"; // 秋山
+      toSel.value = "h5";   // 東松戸（北総線側）
+
+      function parseId(id) { return { line: id.charAt(0), idx: parseInt(id.slice(1), 10) }; }
+      function getStation(id) { var p = parseId(id); return { line: p.line, idx: p.idx, st: LINES[p.line].stations[p.idx] }; }
+
+      // ---- ルート計算 ----
+      // 1区間分の leg を作る
+      function makeLeg(lineKey, fromIdx, toIdx) {
+        var sts = LINES[lineKey].stations;
+        var a = sts[fromIdx], b = sts[toIdx];
+        var dir = toIdx > fromIdx ? 1 : -1;
+        var stops = [];
+        for (var i = fromIdx + dir; dir > 0 ? i < toIdx : i > toIdx; i += dir) stops.push(sts[i]);
+        return {
+          line: lineKey,
+          from: a, to: b,
+          minutes: Math.abs(b.min - a.min),
+          km: Math.abs(b.km - a.km),
+          fare: fareFor(lineKey, Math.abs(b.km - a.km)),
+          destName: dir > 0 ? LINES[lineKey].ends[1] : LINES[lineKey].ends[0],
+          stops: stops,
+          stopCount: Math.abs(toIdx - fromIdx)
+        };
+      }
+      function findIdxByName(lineKey, name) {
+        var sts = LINES[lineKey].stations;
+        for (var i = 0; i < sts.length; i++) if (sts[i].name === name) return i;
+        return -1;
+      }
+      function computeRoute(fromId, toId) {
+        var F = getStation(fromId), T = getStation(toId);
+        if (F.st.name === T.st.name) return { error: "出発駅と到着駅が同じです。別の駅を選んでください。" };
+        var legs = [], transfer = false;
+        if (F.line === T.line) {
+          legs.push(makeLeg(F.line, F.idx, T.idx));
+        } else {
+          // 東松戸で乗り換え
+          var fHigashi = findIdxByName(F.line, "東松戸");
+          var tHigashi = findIdxByName(T.line, "東松戸");
+          if (F.st.name !== "東松戸") legs.push(makeLeg(F.line, F.idx, fHigashi));
+          if (T.st.name !== "東松戸") legs.push(makeLeg(T.line, tHigashi, T.idx));
+          transfer = legs.length === 2; // 両方の路線に乗るときだけ乗り換え時間を見込む
+        }
+        var ride = legs.reduce(function (s, l) { return s + l.minutes; }, 0);
+        var total = ride + (transfer ? TRANSFER_MIN : 0);
+        var fare = legs.reduce(function (s, l) { return s + l.fare; }, 0);
+        var km = legs.reduce(function (s, l) { return s + l.km; }, 0);
+        return { legs: legs, transfer: transfer, ride: ride, total: total, fare: fare, km: km, from: F, to: T };
+      }
+
+      // ---- 時刻 ----
+      function fmtTime(date) {
+        var h = date.getHours(), m = date.getMinutes();
+        return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+      }
+      function setNow() {
+        document.getElementById("timeInput").value = fmtTime(new Date());
+      }
+
+      // ---- 結果表示 ----
+      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+      function codeChip(lineKey, code) {
+        return '<span class="code code-' + lineKey + '">' + esc(code) + "</span>";
+      }
+      function render() {
+        var box = document.getElementById("result");
+        var r = computeRoute(fromSel.value, toSel.value);
+        if (r.error) { box.innerHTML = '<p class="error-msg">' + esc(r.error) + "</p>"; return; }
+        var tVal = document.getElementById("timeInput").value || fmtTime(new Date());
+        var parts = tVal.split(":");
+        var dep = new Date(); dep.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+        var arr = new Date(dep.getTime() + r.total * 60000);
+        var nextDay = arr.getDate() !== dep.getDate();
+
+        var html = "";
+        html += '<div class="big-time">' + fmtTime(dep) + '<span class="arrow">→</span>' + fmtTime(arr) + (nextDay ? "（翌日）" : "") + "</div>";
+        html += '<div class="big-sub">' + esc(r.from.st.name) + " 発 → " + esc(r.to.st.name) + " 着</div>";
+        html += '<div class="summary">'
+          + '<div class="box"><span class="num">' + r.total + '分</span><span class="cap">所要時間</span></div>'
+          + '<div class="box"><span class="num">' + (r.transfer ? "1回" : "0回") + '</span><span class="cap">乗り換え</span></div>'
+          + '<div class="box"><span class="num">' + r.fare + '円</span><span class="cap">運賃の目安</span></div>'
+          + '<div class="box"><span class="num">' + r.km.toFixed(1) + '</span><span class="cap">距離（km）</span></div>'
+          + "</div>";
+
+        // タイムライン
+        html += '<ul class="tl">';
+        var clock = new Date(dep.getTime());
+        // 東松戸が起点・終点のときは、実際に乗る路線側の駅番号を表示する
+        var dispFrom = r.from.st, dispFromLine = r.from.line;
+        if (r.from.st.name === "東松戸" && r.legs.length && r.legs[0].line !== r.from.line) {
+          dispFromLine = r.legs[0].line;
+          dispFrom = LINES[dispFromLine].stations[findIdxByName(dispFromLine, "東松戸")];
+        }
+        var dispTo = r.to.st, dispToLine = r.to.line;
+        if (r.to.st.name === "東松戸" && r.legs.length && r.legs[r.legs.length - 1].line !== r.to.line) {
+          dispToLine = r.legs[r.legs.length - 1].line;
+          dispTo = LINES[dispToLine].stations[findIdxByName(dispToLine, "東松戸")];
+        }
+        // 出発駅
+        html += "<li>"
+          + '<span class="dot"></span><span class="rail rail-' + r.legs[0].line + '"></span>'
+          + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 発</span>'
+          + '<span class="st-name">' + esc(dispFrom.name) + "</span>" + codeChip(dispFromLine, dispFrom.code) + "</div>"
+          + "</li>";
+        r.legs.forEach(function (leg, li) {
+          var L = LINES[leg.line];
+          html += "<li>"
+            + '<span class="rail rail-' + leg.line + '"></span>'
+            + '<div class="leg leg-' + leg.line + '">'
+            + '<span class="leg-title">' + esc(L.name) + " " + esc(L.train) + " " + esc(leg.destName) + '方面</span>'
+            + " ― " + leg.minutes + "分・" + leg.stopCount + "駅・" + leg.fare + "円"
+            + (leg.stops.length ? "<details><summary>停車駅を見る（" + leg.stops.length + "駅）</summary><div class=\"stops\">" + leg.stops.map(function (s) { return esc(s.name); }).join(" → ") + "</div></details>" : "")
+            + "</div></li>";
+          clock = new Date(clock.getTime() + leg.minutes * 60000);
+          var isLast = li === r.legs.length - 1;
+          if (!isLast && r.transfer) {
+            // 乗り換え駅（東松戸）
+            var xSt = LINES[r.legs[li + 1].line].stations[findIdxByName(r.legs[li + 1].line, "東松戸")];
+            html += "<li>"
+              + '<span class="dot"></span><span class="rail rail-x"></span>'
+              + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 着</span>'
+              + '<span class="st-name">東松戸</span>' + codeChip(leg.line, leg.to.code) + "</div>"
+              + '<div class="transfer-note">🔄 <strong>東松戸駅で乗り換え</strong>（目安' + TRANSFER_MIN + '分）<br>'
+              + '<span class="st-note">北総線の高架ホーム ⇄ JR武蔵野線ホーム。移動は約4分、エスカレーター・エレベーターがあります。</span></div>'
+              + "</li>";
+            clock = new Date(clock.getTime() + TRANSFER_MIN * 60000);
+            html += "<li>"
+              + '<span class="dot"></span><span class="rail rail-' + r.legs[li + 1].line + '"></span>'
+              + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 発</span>'
+              + '<span class="st-name">東松戸</span>' + codeChip(r.legs[li + 1].line, xSt.code) + "</div>"
+              + "</li>";
+          }
+        });
+        // 到着駅
+        html += "<li>"
+          + '<span class="dot"></span>'
+          + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 着</span>'
+          + '<span class="st-name">' + esc(dispTo.name) + "</span>" + codeChip(dispToLine, dispTo.code) + "</div>"
+          + (r.to.st.xf ? '<div class="st-note">乗り換え：' + esc(r.to.st.xf) + "</div>" : "")
+          + "</li>";
+        html += "</ul>";
+        html += '<p class="fineprint">※ 時刻は目安です（実際の発車時刻ではありません）。乗車' + r.ride + "分" + (r.transfer ? "＋乗り換え" + TRANSFER_MIN + "分" : "") + "で計算しています。</p>";
+        box.innerHTML = html;
+      }
+
+      // ---- 駅一覧 ----
+      function renderStationList(elId, lineKey) {
+        var ul = document.getElementById(elId);
+        LINES[lineKey].stations.forEach(function (st) {
+          var li = document.createElement("li");
+          li.innerHTML = codeChip(lineKey, st.code) + '<span class="nm">' + esc(st.name) + "</span>" + (st.xf ? '<span class="xf">' + esc(st.xf) + "</span>" : "");
+          ul.appendChild(li);
+        });
+      }
+      renderStationList("hokusoStations", "h");
+      renderStationList("musashinoStations", "m");
+
+      // ---- イベント ----
+      document.getElementById("searchBtn").addEventListener("click", render);
+      document.getElementById("swapBtn").addEventListener("click", function () {
+        var v = fromSel.value; fromSel.value = toSel.value; toSel.value = v; render();
+      });
+      document.getElementById("nowBtn").addEventListener("click", function () { setNow(); render(); });
+      fromSel.addEventListener("change", render);
+      toSel.addEventListener("change", render);
+      document.getElementById("timeInput").addEventListener("change", render);
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          fromSel.value = chip.getAttribute("data-from");
+          toSel.value = chip.getAttribute("data-to");
+          render();
+          document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      setNow();
+      render();
+    </script>
+  </body>
+</html>
