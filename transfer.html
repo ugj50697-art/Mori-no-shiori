@@ -26,6 +26,8 @@
         --hokuso-soft: #e2f2fc;
         --musashino: #e06f10;
         --musashino-soft: #fdeeda;
+        --tozai: #009ad6;
+        --tozai-soft: #e0f3fb;
         --warn-bg: #fff7e0;
         --shadow: 0 2px 10px rgba(46, 84, 38, 0.10);
       }
@@ -43,6 +45,8 @@
           --hokuso-soft: #14344a;
           --musashino: #f59a45;
           --musashino-soft: #453014;
+          --tozai: #38b6e8;
+          --tozai-soft: #10344a;
           --warn-bg: #3a3319;
           --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
@@ -165,6 +169,7 @@
       .tl li:last-child .rail { display: none; }
       .rail-h { background: var(--hokuso); }
       .rail-m { background: var(--musashino); }
+      .rail-t { background: var(--tozai); }
       .rail-x { background: repeating-linear-gradient(var(--sub) 0 5px, transparent 5px, transparent 10px); }
       .st-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
       .st-time { font-weight: 900; font-size: 1.05rem; min-width: 3.4em; }
@@ -176,6 +181,7 @@
       }
       .code-h { background: var(--hokuso); }
       .code-m { background: var(--musashino); }
+      .code-t { background: var(--tozai); }
       .st-note { color: var(--sub); font-size: 0.85rem; }
       .leg {
         margin: 6px 0 14px;
@@ -185,6 +191,7 @@
       }
       .leg-h { background: var(--hokuso-soft); }
       .leg-m { background: var(--musashino-soft); }
+      .leg-t { background: var(--tozai-soft); }
       .leg .leg-title { font-weight: 900; }
       .leg details { margin-top: 6px; }
       .leg summary { cursor: pointer; font-weight: 700; color: var(--sub); padding: 4px 0; }
@@ -222,8 +229,8 @@
       <a class="back-top" href="index.html">← 森のしおりへもどる</a>
       <h1>🚃 電車の乗り換え検索</h1>
       <p class="lead">
-        <strong>北総線</strong>と<strong>JR武蔵野線</strong>の乗り換え案内です。
-        出発駅と到着駅を選ぶだけで、東松戸駅での乗り換えも含めて、所要時間・運賃の目安・停車駅が分かります。
+        <strong>北総線</strong>・<strong>JR武蔵野線</strong>・<strong>東京メトロ東西線</strong>の乗り換え案内です。
+        出発駅と到着駅を選ぶだけで、東松戸駅・西船橋駅での乗り換えも含めて、所要時間・運賃の目安・停車駅が分かります。秋山駅から大手町・日本橋など都心方面へも、西船橋経由で検索できます。
         よく使う <strong>秋山駅 → 東松戸駅</strong> が最初から入っています。
       </p>
 
@@ -254,6 +261,9 @@
           <button class="chip" type="button" data-from="h4" data-to="h0">秋山 → 京成高砂</button>
           <button class="chip" type="button" data-from="h5" data-to="m10">東松戸 → 南浦和</button>
           <button class="chip" type="button" data-from="h8" data-to="h5">新鎌ヶ谷 → 東松戸</button>
+          <button class="chip" type="button" data-from="h4" data-to="t8">秋山 → 大手町</button>
+          <button class="chip" type="button" data-from="h4" data-to="t17">秋山 → 浦安</button>
+          <button class="chip" type="button" data-from="h5" data-to="t9">東松戸 → 日本橋</button>
         </div>
       </section>
 
@@ -262,8 +272,8 @@
         <div id="result"></div>
       </section>
 
-      <section class="card" aria-label="東松戸駅での乗り換えガイド">
-        <h2>🚶 東松戸駅での乗り換えガイド</h2>
+      <section class="card" aria-label="乗り換えガイド">
+        <h2>🚶 乗り換えガイド（東松戸・西船橋）</h2>
         <div class="guide-grid">
           <div class="guide-item">
             <span class="t">ホームの位置</span>
@@ -274,8 +284,12 @@
             ホーム間の移動は<strong>約4分</strong>が目安。エスカレーターとエレベーターがあります。この検索では、待ち時間も見込んで<strong>乗り換え8分</strong>で計算しています。
           </div>
           <div class="guide-item">
+            <span class="t">西船橋駅での乗り換え</span>
+            JR武蔵野線と東京メトロ東西線は<strong>連絡改札</strong>でつながっています。この検索では、駅が大きいことも見込んで<strong>乗り換え6分</strong>で計算しています。東西線には<strong>快速</strong>もあり、大手町・日本橋方面は各駅停車より速く着く場合があります。
+          </div>
+          <div class="guide-item">
             <span class="t">運賃について</span>
-            北総線とJRは会社が別のため、運賃は<strong>それぞれの区間ごとに合計</strong>されます。東松戸駅では改札を出ずに乗り換えられます。
+            北総線・JR・東京メトロは会社が別のため、運賃は<strong>それぞれの区間ごとに合計</strong>されます。東松戸駅・西船橋駅では改札を出ずに乗り換えられます。
           </div>
         </div>
       </section>
@@ -296,15 +310,24 @@
         <ul class="stations" id="musashinoStations"></ul>
       </section>
 
+      <section class="card" aria-label="東西線の駅一覧">
+        <div class="line-head">
+          <span class="line-badge" style="background: var(--tozai);">東京メトロ東西線</span>
+          <h2 style="margin:0;">東西線の駅（中野 ― 西船橋）</h2>
+        </div>
+        <ul class="stations" id="tozaiStations"></ul>
+      </section>
+
       <footer>
         <p>
-          ※ 所要時間は、実際の時刻表をもとにした<strong>普通列車（各駅停車）の目安</strong>です。特急・アクセス特急が停まる駅では、もっと速く着く場合があります。
+          ※ 所要時間は、実際の時刻表をもとにした<strong>普通列車（各駅停車）の目安</strong>です。特急・アクセス特急や東西線の快速が停まる駅では、もっと速く着く場合があります。
           運賃は2026年12月時点の大人運賃の目安で、実際の運賃と数十円前後する場合があります。出発前に各社の公式情報でご確認ください。
         </p>
         <p>
           公式情報：
           <a href="https://www.hokuso-railway.co.jp/railway/station/akiyama.html" target="_blank" rel="noopener">北総鉄道・秋山駅（時刻表・運賃検索）</a>／
-          <a href="https://www.hokuso-railway.co.jp/hokuso-railwaycms/wp-content/uploads/2025/12/weekday202512.pdf" target="_blank" rel="noopener">北総線・平日ダイヤ運行行路表（PDF）</a>
+          <a href="https://www.hokuso-railway.co.jp/hokuso-railwaycms/wp-content/uploads/2025/12/weekday202512.pdf" target="_blank" rel="noopener">北総線・平日ダイヤ運行行路表（PDF）</a>／
+          <a href="https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD%E6%9D%B1%E8%A5%BF%E7%B7%9A" target="_blank" rel="noopener">東京メトロ東西線（Wikipedia）</a>
         </p>
       </footer>
     </div>
@@ -358,11 +381,45 @@
         { name: "船橋法典", code: "JM11", km: 68.9, min: 74 },
         { name: "西船橋", code: "JM10", km: 71.8, min: 77, xf: "JR総武線・京葉線・東西線・東葉高速線" }
       ];
+      // 東京メトロ東西線：中野→西船橋（各駅停車・全線52分の目安）
+      var TOZAI = [
+        { name: "中野", code: "T01", km: 0.0, min: 0, xf: "JR中央線" },
+        { name: "落合", code: "T02", km: 2.0, min: 3 },
+        { name: "高田馬場", code: "T03", km: 3.9, min: 6, xf: "JR山手線・西武新宿線" },
+        { name: "早稲田", code: "T04", km: 5.6, min: 8 },
+        { name: "神楽坂", code: "T05", km: 6.8, min: 10 },
+        { name: "飯田橋", code: "T06", km: 8.0, min: 12, xf: "JR中央・総武線・有楽町線・南北線・大江戸線" },
+        { name: "九段下", code: "T07", km: 8.7, min: 14, xf: "半蔵門線・都営新宿線" },
+        { name: "竹橋", code: "T08", km: 9.7, min: 16 },
+        { name: "大手町", code: "T09", km: 10.7, min: 18, xf: "丸ノ内線・千代田線・半蔵門線・都営三田線（東京駅）" },
+        { name: "日本橋", code: "T10", km: 11.5, min: 20, xf: "銀座線・都営浅草線" },
+        { name: "茅場町", code: "T11", km: 12.0, min: 21, xf: "日比谷線" },
+        { name: "門前仲町", code: "T12", km: 13.8, min: 24, xf: "大江戸線" },
+        { name: "木場", code: "T13", km: 14.9, min: 26 },
+        { name: "東陽町", code: "T14", km: 15.8, min: 28 },
+        { name: "南砂町", code: "T15", km: 17.0, min: 30 },
+        { name: "西葛西", code: "T16", km: 19.7, min: 34 },
+        { name: "葛西", code: "T17", km: 20.9, min: 36 },
+        { name: "浦安", code: "T18", km: 22.8, min: 39 },
+        { name: "南行徳", code: "T19", km: 24.0, min: 41 },
+        { name: "行徳", code: "T20", km: 25.5, min: 43 },
+        { name: "妙典", code: "T21", km: 26.8, min: 45 },
+        { name: "原木中山", code: "T22", km: 28.9, min: 49 },
+        { name: "西船橋", code: "T23", km: 30.8, min: 52, xf: "JR総武線・京葉線・武蔵野線・東葉高速線" }
+      ];
       var LINES = {
         h: { name: "北総線", short: "北総線", cls: "h", stations: HOKUSO, ends: ["京成高砂", "印旛日本医大"], train: "普通" },
-        m: { name: "JR武蔵野線", short: "武蔵野線", cls: "m", stations: MUSASHINO, ends: ["府中本町", "西船橋"], train: "普通（各駅停車）" }
+        m: { name: "JR武蔵野線", short: "武蔵野線", cls: "m", stations: MUSASHINO, ends: ["府中本町", "西船橋"], train: "普通（各駅停車）" },
+        t: { name: "東京メトロ東西線", short: "東西線", cls: "t", stations: TOZAI, ends: ["中野", "西船橋"], train: "各駅停車" }
       };
-      var TRANSFER_MIN = 8; // 東松戸での乗り換え目安（移動約4分＋待ち時間）
+      // 乗り換え駅ごとの目安（移動時間＋待ち時間）
+      var TRANSFER = {
+        "東松戸": { min: 8, note: "北総線の高架ホーム ⇄ JR武蔵野線ホーム。移動は約4分、エスカレーター・エレベーターがあります。" },
+        "西船橋": { min: 6, note: "JR武蔵野線ホーム ⇄ 東京メトロ東西線ホーム。連絡改札を通って乗り換えます。駅が大きいので、少し余裕を見ています。" }
+      };
+      // 路線どうしのつながり（乗り換え駅）
+      var LINKS = { h: ["m"], m: ["h", "t"], t: ["m"] };
+      var LINK_STATION = { "h-m": "東松戸", "m-h": "東松戸", "m-t": "西船橋", "t-m": "西船橋" };
 
       // ---- 運賃の目安 ----
       function hokusoFare(km) {
@@ -389,12 +446,20 @@
         if (km <= 20) return 350;
         return Math.round((350 + (km - 20) * 17.82) / 10) * 10;
       }
-      function fareFor(lineKey, km) { return lineKey === "h" ? hokusoFare(km) : jrFare(km); }
+      function metroFare(km) { // 東京メトロの大人運賃（きっぷ）の目安
+        if (km <= 0) return 0;
+        if (km <= 6) return 180;
+        if (km <= 11) return 210;
+        if (km <= 19) return 260;
+        if (km <= 27) return 300;
+        return 330;
+      }
+      function fareFor(lineKey, km) { return lineKey === "h" ? hokusoFare(km) : lineKey === "t" ? metroFare(km) : jrFare(km); }
 
       // ---- セレクト構築 ----
       function stationId(lineKey, idx) { return lineKey + idx; }
       function buildOptions(sel) {
-        ["h", "m"].forEach(function (lk) {
+        ["h", "m", "t"].forEach(function (lk) {
           var g = document.createElement("optgroup");
           g.label = LINES[lk].name;
           LINES[lk].stations.forEach(function (st, i) {
@@ -440,25 +505,48 @@
         for (var i = 0; i < sts.length; i++) if (sts[i].name === name) return i;
         return -1;
       }
+      // 路線の経路（例：北総線→武蔵野線→東西線）
+      function linePath(fromLine, toLine) {
+        if (fromLine === toLine) return [fromLine];
+        var prev = {}; prev[fromLine] = null;
+        var queue = [fromLine];
+        while (queue.length) {
+          var cur = queue.shift();
+          if (cur === toLine) break;
+          LINKS[cur].forEach(function (nx) {
+            if (!(nx in prev)) { prev[nx] = cur; queue.push(nx); }
+          });
+        }
+        var path = [], c = toLine;
+        while (c) { path.unshift(c); c = prev[c]; }
+        return path;
+      }
       function computeRoute(fromId, toId) {
         var F = getStation(fromId), T = getStation(toId);
         if (F.st.name === T.st.name) return { error: "出発駅と到着駅が同じです。別の駅を選んでください。" };
-        var legs = [], transfer = false;
-        if (F.line === T.line) {
-          legs.push(makeLeg(F.line, F.idx, T.idx));
-        } else {
-          // 東松戸で乗り換え
-          var fHigashi = findIdxByName(F.line, "東松戸");
-          var tHigashi = findIdxByName(T.line, "東松戸");
-          if (F.st.name !== "東松戸") legs.push(makeLeg(F.line, F.idx, fHigashi));
-          if (T.st.name !== "東松戸") legs.push(makeLeg(T.line, tHigashi, T.idx));
-          transfer = legs.length === 2; // 両方の路線に乗るときだけ乗り換え時間を見込む
+        var path = linePath(F.line, T.line);
+        var legs = [];
+        var curName = F.st.name;
+        for (var p = 0; p < path.length; p++) {
+          var line = path[p];
+          var targetName = (p === path.length - 1) ? T.st.name : LINK_STATION[line + "-" + path[p + 1]];
+          if (curName !== targetName) {
+            legs.push(makeLeg(line, findIdxByName(line, curName), findIdxByName(line, targetName)));
+          }
+          curName = targetName;
+        }
+        // 乗り換えは、実際に両方の路線に乗る地点だけ（出発駅・到着駅そのものは数えない）
+        var transfers = [];
+        for (var i = 0; i < legs.length - 1; i++) {
+          var info = TRANSFER[legs[i].to.name];
+          transfers.push({ name: legs[i].to.name, min: info.min, note: info.note });
         }
         var ride = legs.reduce(function (s, l) { return s + l.minutes; }, 0);
-        var total = ride + (transfer ? TRANSFER_MIN : 0);
+        var transferMin = transfers.reduce(function (s, t) { return s + t.min; }, 0);
+        var total = ride + transferMin;
         var fare = legs.reduce(function (s, l) { return s + l.fare; }, 0);
         var km = legs.reduce(function (s, l) { return s + l.km; }, 0);
-        return { legs: legs, transfer: transfer, ride: ride, total: total, fare: fare, km: km, from: F, to: T };
+        return { legs: legs, transfers: transfers, ride: ride, total: total, fare: fare, km: km, from: F, to: T };
       }
 
       // ---- 時刻 ----
@@ -490,7 +578,7 @@
         html += '<div class="big-sub">' + esc(r.from.st.name) + " 発 → " + esc(r.to.st.name) + " 着</div>";
         html += '<div class="summary">'
           + '<div class="box"><span class="num">' + r.total + '分</span><span class="cap">所要時間</span></div>'
-          + '<div class="box"><span class="num">' + (r.transfer ? "1回" : "0回") + '</span><span class="cap">乗り換え</span></div>'
+          + '<div class="box"><span class="num">' + r.transfers.length + '回</span><span class="cap">乗り換え</span></div>'
           + '<div class="box"><span class="num">' + r.fare + '円</span><span class="cap">運賃の目安</span></div>'
           + '<div class="box"><span class="num">' + r.km.toFixed(1) + '</span><span class="cap">距離（km）</span></div>'
           + "</div>";
@@ -498,17 +586,9 @@
         // タイムライン
         html += '<ul class="tl">';
         var clock = new Date(dep.getTime());
-        // 東松戸が起点・終点のときは、実際に乗る路線側の駅番号を表示する
-        var dispFrom = r.from.st, dispFromLine = r.from.line;
-        if (r.from.st.name === "東松戸" && r.legs.length && r.legs[0].line !== r.from.line) {
-          dispFromLine = r.legs[0].line;
-          dispFrom = LINES[dispFromLine].stations[findIdxByName(dispFromLine, "東松戸")];
-        }
-        var dispTo = r.to.st, dispToLine = r.to.line;
-        if (r.to.st.name === "東松戸" && r.legs.length && r.legs[r.legs.length - 1].line !== r.to.line) {
-          dispToLine = r.legs[r.legs.length - 1].line;
-          dispTo = LINES[dispToLine].stations[findIdxByName(dispToLine, "東松戸")];
-        }
+        // 乗り換え駅が起点・終点のときは、実際に乗る路線側の駅番号を表示する
+        var dispFrom = r.legs[0].from, dispFromLine = r.legs[0].line;
+        var dispTo = r.legs[r.legs.length - 1].to, dispToLine = r.legs[r.legs.length - 1].line;
         // 出発駅
         html += "<li>"
           + '<span class="dot"></span><span class="rail rail-' + r.legs[0].line + '"></span>'
@@ -526,21 +606,22 @@
             + "</div></li>";
           clock = new Date(clock.getTime() + leg.minutes * 60000);
           var isLast = li === r.legs.length - 1;
-          if (!isLast && r.transfer) {
-            // 乗り換え駅（東松戸）
-            var xSt = LINES[r.legs[li + 1].line].stations[findIdxByName(r.legs[li + 1].line, "東松戸")];
+          if (!isLast) {
+            // 乗り換え駅（東松戸・西船橋）
+            var xf = r.transfers[li];
+            var xSt = r.legs[li + 1].from;
             html += "<li>"
               + '<span class="dot"></span><span class="rail rail-x"></span>'
               + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 着</span>'
-              + '<span class="st-name">東松戸</span>' + codeChip(leg.line, leg.to.code) + "</div>"
-              + '<div class="transfer-note">🔄 <strong>東松戸駅で乗り換え</strong>（目安' + TRANSFER_MIN + '分）<br>'
-              + '<span class="st-note">北総線の高架ホーム ⇄ JR武蔵野線ホーム。移動は約4分、エスカレーター・エレベーターがあります。</span></div>'
+              + '<span class="st-name">' + esc(xf.name) + '</span>' + codeChip(leg.line, leg.to.code) + "</div>"
+              + '<div class="transfer-note">🔄 <strong>' + esc(xf.name) + '駅で乗り換え</strong>（目安' + xf.min + '分）<br>'
+              + '<span class="st-note">' + esc(xf.note) + '</span></div>'
               + "</li>";
-            clock = new Date(clock.getTime() + TRANSFER_MIN * 60000);
+            clock = new Date(clock.getTime() + xf.min * 60000);
             html += "<li>"
               + '<span class="dot"></span><span class="rail rail-' + r.legs[li + 1].line + '"></span>'
               + '<div class="st-head"><span class="st-time">' + fmtTime(clock) + ' 発</span>'
-              + '<span class="st-name">東松戸</span>' + codeChip(r.legs[li + 1].line, xSt.code) + "</div>"
+              + '<span class="st-name">' + esc(xf.name) + '</span>' + codeChip(r.legs[li + 1].line, xSt.code) + "</div>"
               + "</li>";
           }
         });
@@ -552,7 +633,8 @@
           + (r.to.st.xf ? '<div class="st-note">乗り換え：' + esc(r.to.st.xf) + "</div>" : "")
           + "</li>";
         html += "</ul>";
-        html += '<p class="fineprint">※ 時刻は目安です（実際の発車時刻ではありません）。乗車' + r.ride + "分" + (r.transfer ? "＋乗り換え" + TRANSFER_MIN + "分" : "") + "で計算しています。</p>";
+        var xfText = r.transfers.map(function (t) { return t.name + t.min + "分"; }).join("・");
+        html += '<p class="fineprint">※ 時刻は目安です（実際の発車時刻ではありません）。乗車' + r.ride + "分" + (r.transfers.length ? "＋乗り換え（" + xfText + "）" : "") + "で計算しています。</p>";
         box.innerHTML = html;
       }
 
@@ -567,6 +649,7 @@
       }
       renderStationList("hokusoStations", "h");
       renderStationList("musashinoStations", "m");
+      renderStationList("tozaiStations", "t");
 
       // ---- イベント ----
       document.getElementById("searchBtn").addEventListener("click", render);
