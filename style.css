@@ -1133,6 +1133,41 @@ h2 span {
   color: #b5361e;
 }
 
+/* 記事の主張のポイント（イラストと本文のあいだに置く箇条書き） */
+.post-points {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  background: var(--sand);
+  border-left: 4px solid var(--forest-mid);
+  border-radius: 4px;
+}
+
+.post-points-title {
+  font-weight: 700;
+  color: var(--forest-deep);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.post-points ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.post-points li {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.post-points li:last-child {
+  margin-bottom: 0;
+}
+
+.post-points strong {
+  color: var(--forest-deep);
+}
+
 /* Footer */
 .site-footer {
   text-align: center;
