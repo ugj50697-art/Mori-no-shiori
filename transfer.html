@@ -246,6 +246,15 @@
       .leg details { margin-top: 6px; }
       .leg summary { cursor: pointer; font-weight: 700; color: var(--sub); padding: 4px 0; }
       .leg .stops { color: var(--sub); font-size: 0.88rem; padding: 4px 0 2px; }
+      .time-warn {
+        margin: 4px 0 14px;
+        background: var(--warn-bg);
+        border: 2px solid #e0b43c;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
       .transfer-note {
         margin: 6px 0 14px;
         background: var(--warn-bg);
@@ -726,6 +735,7 @@
         var html = "";
         html += '<div class="big-time">' + fmtTime(dep) + '<span class="arrow">→</span>' + fmtTime(arr) + (nextDay ? "（翌日）" : "") + "</div>";
         html += '<div class="big-sub">' + esc(r.from.st.name) + " 発 → " + esc(r.to.st.name) + " 着</div>";
+        html += '<p class="time-warn">⚠️ この検索結果の出発時刻と到着時刻は、<strong>正確な電車の出発・到着時刻ではありません</strong>。必ず下の<strong>「Yahoo!乗換案内で見る」</strong>で確認してください。</p>';
         html += '<div class="summary">'
           + '<div class="box"><span class="num">' + r.total + '分</span><span class="cap">所要時間</span></div>'
           + '<div class="box"><span class="num">' + r.transfers.length + '回</span><span class="cap">乗り換え</span></div>'
@@ -784,7 +794,7 @@
           + "</li>";
         html += "</ul>";
         var xfText = r.transfers.map(function (t) { return t.name + t.min + "分"; }).join("・");
-        html += '<p class="fineprint">※ 時刻は目安です（実際の発車時刻ではありません）。乗車' + r.ride + "分" + (r.transfers.length ? "＋乗り換え（" + xfText + "）" : "") + "で計算しています。</p>";
+        html += '<p class="fineprint">※ 時刻は目安です。乗車' + r.ride + "分" + (r.transfers.length ? "＋乗り換え（" + xfText + "）" : "") + "で計算しています。</p>";
         // 本当の発車・到着時刻を調べる（選んだ駅と出発時刻を引き継ぐ）
         var fromName = dispFrom.name, toName = dispTo.name;
         var Y = dep.getFullYear(), Mo = dep.getMonth() + 1, D = dep.getDate(), H = dep.getHours(), Mi = dep.getMinutes();
