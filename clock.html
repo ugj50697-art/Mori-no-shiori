@@ -453,26 +453,20 @@
     .note-body { padding: 18px 18px 22px; }
   }
 
-  /* 月末に下へ残す今月のカレンダー */
-  .cur-month {
+  /* 今月と来月のカレンダー（横に2枚。狭い画面では縦に並ぶ） */
+  .cal-pair {
     width: 100%;
-    max-width: 1500px;
-    margin-top: 56px;
-    padding-top: 36px;
-    border-top: 2px dashed var(--line);
+    max-width: 1100px;
+    margin-top: 40px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
   }
-  .cur-month[hidden] { display: none; }
-  .cur-heading {
-    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: 16px;
-  }
-  .cur-cal .cal-head { justify-content: center; }
+  .cal-pair .calendar { flex: 1 1 380px; max-width: 520px; min-width: 0; }
+  .cal-nav-space { width: 36px; height: 36px; }
+  .month-notes[hidden] { display: none; }
 
   /* スマホでは 時計 → タイマー → カレンダー の順 */
   @media (max-width: 760px) {
@@ -549,17 +543,34 @@
       <p class="remain">今年もあと<strong id="remain">--</strong>日</p>
     </div>
 
-    <section class="panel calendar" aria-label="季節のカレンダー">
+  </div>
+
+  <!-- 今月と来月のカレンダーを横に並べる（‹ › で2か月そろって動く） -->
+  <div class="cal-pair">
+    <section class="panel calendar" aria-label="季節のカレンダー（今月）">
       <div class="cal-head">
         <button class="cal-nav" id="cal-prev" type="button" aria-label="前の月">‹</button>
         <p class="cal-title" id="cal-title"></p>
-        <button class="cal-nav" id="cal-next" type="button" aria-label="次の月">›</button>
+        <span class="cal-nav-space"></span>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="season">
         <div><span>行事</span><b id="season-event"></b></div>
         <div><span>旬</span><b id="season-food"></b></div>
         <div><span>花</span><b id="season-flower"></b></div>
+      </div>
+    </section>
+    <section class="panel calendar" aria-label="季節のカレンダー（来月）">
+      <div class="cal-head">
+        <span class="cal-nav-space"></span>
+        <p class="cal-title" id="next-cal-title"></p>
+        <button class="cal-nav" id="cal-next" type="button" aria-label="次の月">›</button>
+      </div>
+      <div class="cal-grid" id="next-cal-grid"></div>
+      <div class="season">
+        <div><span>行事</span><b id="next-season-event"></b></div>
+        <div><span>旬</span><b id="next-season-food"></b></div>
+        <div><span>花</span><b id="next-season-flower"></b></div>
       </div>
     </section>
   </div>
@@ -578,24 +589,10 @@
     <div class="note-cards" id="note-cards"></div>
   </section>
 
-  <!-- 月末（26日以降）だけ、今月のカレンダーと行事をページの下に残す -->
-  <section class="cur-month" id="cur-section" aria-labelledby="cur-heading" hidden>
-    <h2 class="cur-heading" id="cur-heading"></h2>
-    <section class="panel calendar cur-cal" aria-label="今月のカレンダー">
-      <div class="cal-head">
-        <p class="cal-title" id="cur-cal-title"></p>
-      </div>
-      <div class="cal-grid" id="cur-cal-grid"></div>
-      <div class="season">
-        <div><span>行事</span><b id="cur-season-event"></b></div>
-        <div><span>旬</span><b id="cur-season-food"></b></div>
-        <div><span>花</span><b id="cur-season-flower"></b></div>
-      </div>
-    </section>
-    <section class="month-notes" id="cur-month-notes" aria-labelledby="cur-month-notes-title" hidden>
-      <h2 class="month-notes-title" id="cur-month-notes-title"></h2>
-      <div class="note-cards" id="cur-note-cards"></div>
-    </section>
+  <!-- 来月の行事と由来（右のカレンダーの月） -->
+  <section class="month-notes" id="next-month-notes" aria-labelledby="next-month-notes-title" hidden>
+    <h2 class="month-notes-title" id="next-month-notes-title"></h2>
+    <div class="note-cards" id="next-note-cards"></div>
   </section>
 </main>
 
@@ -663,6 +660,35 @@
 
   // 月ごとの 行事の基本情報と由来（月の番号 → 行事の一覧）。書いてある月だけ下に表示する
   const MONTH_NOTES = {
+    1: [
+      {
+        date: "1月1日・祝日",
+        name: "元日",
+        img: "images/cal-ganjitsu.jpg",
+        alt: "神社の鳥居と門松のある丘で、初日の出を見る高校生たちの水彩風イラスト",
+        hook: "「元日」と「元旦」、じつは同じ意味じゃないって知ってた？",
+        basic: "法律に書かれた目的は「年のはじめを祝う」。とってもシンプルだね。「元日」は1月1日の1日全体のこと。「元旦」の「旦」は、地平線から太陽がのぼる様子をあらわした字で、もとは元日の朝を指すことばなんだ。だから初日の出を見ている時間こそ、本当の「元旦」だよ。",
+        origin: "お正月は、もともと新しい年の神さま（年神さま）を家に迎える行事だといわれているよ。門松は年神さまが迷わずやって来るための目じるし、鏡もちは年神さまへのお供え。お年玉も、お供えしたおもちを分けてもらったのが始まり、という説があるんだ。元日が今の「国民の祝日」になったのは、1948年に祝日の法律ができたときだよ。"
+      },
+      {
+        date: "1月7日・祝日ではないよ",
+        name: "七草",
+        img: "images/cal-nanakusa.jpg",
+        alt: "冬の朝、七草がゆを食べる高校生と、テーブルに並んだ春の七草の水彩風イラスト",
+        hook: "お正月のごちそうのあとに、なぜ草のおかゆ？",
+        basic: "1月7日の朝に、春の七草を入れた「七草がゆ」を食べて、1年を元気に過ごせるよう願う行事。七草は、せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ。すずなはカブ、すずしろはダイコンのことだよ。お正月のごちそうで疲れた胃を休める、という意味もあるといわれているよ。",
+        origin: "1月7日は、五節句のひとつ「人日（じんじつ）の節句」。昔の中国では正月7日を「人の日」とし、7種類の野菜を入れた汁物を食べる習わしがあった。これが日本に伝わって、七草がゆになったといわれているよ。日本では平安時代に始まり、江戸時代に五節句が幕府の公式行事になると、将軍から武士までみんなで七草がゆを食べてお祝いした。そこから一般の人にも広まっていったんだ。"
+      },
+      {
+        date: "1月の第2月曜日・祝日",
+        name: "成人の日",
+        img: "images/cal-seijin.jpg",
+        alt: "冬晴れの日、会館の前で振袖や袴、スーツ姿で記念写真をとる若者たちの水彩風イラスト",
+        hook: "おとなは18歳からになったのに、式はなぜ20歳？",
+        basic: "法律に書かれた目的は「おとなになったことを自覚し、みずから生き抜こうとする青年を祝いはげます」。2022年4月から、法律上のおとな（成年）は20歳から18歳になったよ。でも各地の式典は、今も20歳を対象にしているところが多いんだ。名前を「二十歳のつどい」などに変えたところもあるよ。",
+        origin: "成人の日は、1948年の祝日の法律で生まれた祝日。はじめは毎年1月15日だったよ。この日は「小正月」で、昔、おとなの仲間入りをする儀式「元服（げんぷく）」が小正月に行われていたから、といわれているんだ。2000年からは、月曜日を休みにして連休をふやす「ハッピーマンデー制度」で、1月の第2月曜日になったよ。"
+      }
+    ],
     11: [
       {
         date: "11月3日・祝日",
@@ -756,11 +782,14 @@
 
   let viewYear, viewMonth; // 表示中の年・月（月は 0〜11）
 
+  // 左に表示中の月、右にその次の月を描く
   function renderCalendar() {
     fillCalendar("", viewYear, viewMonth);
+    const next = new Date(viewYear, viewMonth + 1, 1);
+    fillCalendar("next-", next.getFullYear(), next.getMonth());
   }
 
-  // カレンダーを描く。p は id の頭につける文字（上のカレンダーは ""、下に残す今月は "cur-"）
+  // カレンダーを描く。p は id の頭につける文字（左のカレンダーは ""、右の来月は "next-"）
   function fillCalendar(p, viewYear, viewMonth) {
     const today = new Date();
     const holidays = holidaysOf(viewYear);
@@ -1359,22 +1388,10 @@
     const lastDay = new Date(now.getFullYear(), 11, 31);
     document.getElementById("remain").textContent = Math.round((lastDay - today) / 86400000);
 
-    // 26日を過ぎたら、カレンダーは次の月を先に見せる（‹ で今月にも戻れる）
-    const first = new Date(now.getFullYear(), now.getMonth() + (now.getDate() >= 26 ? 1 : 0), 1);
-    viewYear = first.getFullYear();
-    viewMonth = first.getMonth();
+    // カレンダーは今月と来月を並べる（‹ › で2か月そろって動く）
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
     renderCalendar();
-
-    // 月末のあいだは、今月のカレンダーと行事をページの下に残す
-    const cur = document.getElementById("cur-section");
-    cur.hidden = now.getDate() < 26;
-    if (!cur.hidden) {
-      const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      const m = now.getMonth() + 1;
-      document.getElementById("cur-heading").textContent =
-        "まだ" + m + "月！ " + m + "月のカレンダー（" + m + "月" + monthEnd + "日まで）";
-      fillCalendar("cur-", now.getFullYear(), now.getMonth());
-    }
   }
 
   update();
