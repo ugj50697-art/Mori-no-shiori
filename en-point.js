@@ -73,9 +73,35 @@
     lastWidth = w;
   });
 
+  // ---- 録音ずみの音声（data-audio に MP3 があるボタン。AI の自然な声 Ava で作成） ----
+  var clip = null, clipBtn = null;
+  function stopClip() {
+    if (!clip) return;
+    clip.pause();
+    clipBtn.textContent = '🔊 英文を聞く';
+    clipBtn.closest('.en-point').querySelector('.en-sentence').classList.remove('speaking');
+    clip = null; clipBtn = null;
+  }
+  document.querySelectorAll('.en-listen[data-audio]').forEach(function (btn) {
+    var sentence = btn.closest('.en-point').querySelector('.en-sentence');
+    btn.addEventListener('click', function () {
+      var same = clipBtn === btn;
+      stopClip();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (same) return;
+      var a = new Audio(btn.dataset.audio);
+      clip = a; clipBtn = btn;
+      btn.textContent = '⏸ 止める';
+      sentence.classList.add('speaking');
+      a.onended = function () { if (clip === a) stopClip(); };
+      a.play().catch(function () { if (clip === a) stopClip(); });
+    });
+  });
+  window.addEventListener('pagehide', stopClip);
+
   // ---- 英文の読み上げ（押すと読む。読んでいる間にもう一度押すと止める） ----
   var synth = window.speechSynthesis;
-  var buttons = document.querySelectorAll('.en-listen');
+  var buttons = document.querySelectorAll('.en-listen:not([data-audio])');
   if (!synth || !window.SpeechSynthesisUtterance) {
     buttons.forEach(function (btn) {
       btn.disabled = true;
@@ -125,6 +151,7 @@
     btn.addEventListener('click', function () {
       var same = playing && playing.btn === btn;
       var busy = synth.speaking || synth.pending;
+      stopClip();
       reset();
       synth.cancel();
       if (same) return;
