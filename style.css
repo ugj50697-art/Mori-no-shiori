@@ -1168,6 +1168,47 @@ h2 span {
   color: var(--forest-deep);
 }
 
+/* 森のしおりラジオ（記事をしおりとケイタの会話で聞く。イラストの下に置く） */
+.radio-box {
+  margin: 0 0 32px;
+  padding: 18px 24px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+}
+
+.radio-title {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.radio-desc {
+  font-size: 0.92rem;
+  color: var(--forest-deep);
+  margin-bottom: 12px;
+}
+
+.radio-player {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+}
+
+.radio-note {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .radio-box {
+    padding: 16px 16px 12px;
+  }
+}
+
 /* Footer */
 .site-footer {
   text-align: center;
