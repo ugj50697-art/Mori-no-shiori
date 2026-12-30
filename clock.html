@@ -12,8 +12,8 @@
 
   /* 時間帯ごとの色（JS で body に class を付ける） */
   body {
-    --bg1: #f5f2ea; --bg2: #e3e8dc; --text: #24382c; --sub: #5c7a63; --line: rgba(36, 56, 44, 0.18);
-    --frame: #5c7a63; --frame-dark: #3d5c46; --face: #fbfaf6;
+    --bg1: #faf0e2; --bg2: #f0cfa6; --text: #4a2a18; --sub: #84492a; --line: rgba(74, 42, 24, 0.2);
+    --frame: #b5532a; --frame-dark: #7f3518; --face: #fffaf2;
     --sun: #c0392b; --sat: #2d6aa3;
     min-height: 100vh;
     min-height: 100dvh;
@@ -24,21 +24,22 @@
     background: radial-gradient(circle at 25% 20%, var(--bg2), transparent 60%), var(--bg1);
     transition: background 1.5s ease, color 1.5s ease;
   }
+  /* 秋の色：朝＝いちょう、昼＝柿もみじ、夕＝深い紅葉、夜＝栗 */
   body.morning {
-    --bg1: #eef5e4; --bg2: #cfe3bd; --text: #2f4a35; --sub: #5c7a63; --line: rgba(47, 74, 53, 0.2);
-    --frame: #8fb06f; --frame-dark: #5f8247; --face: #fbfdf6;
+    --bg1: #fcf5e3; --bg2: #f5dda3; --text: #4f3420; --sub: #7d5222; --line: rgba(79, 52, 32, 0.2);
+    --frame: #dba637; --frame-dark: #a8741f; --face: #fffcf3;
   }
   body.day {
-    --bg1: #f5f2ea; --bg2: #e3e8dc; --text: #24382c; --sub: #5c7a63; --line: rgba(36, 56, 44, 0.18);
-    --frame: #5c7a63; --frame-dark: #3d5c46; --face: #fbfaf6;
+    --bg1: #faf0e2; --bg2: #f0cfa6; --text: #4a2a18; --sub: #84492a; --line: rgba(74, 42, 24, 0.2);
+    --frame: #b5532a; --frame-dark: #7f3518; --face: #fffaf2;
   }
   body.evening {
-    --bg1: #f6e3d3; --bg2: #e9b48e; --text: #5a2e17; --sub: #8a4f2d; --line: rgba(90, 46, 23, 0.2);
-    --frame: #c06a3c; --frame-dark: #8e4422; --face: #fdf6ef;
+    --bg1: #f6dfd0; --bg2: #e2a07c; --text: #4f2016; --sub: #74331f; --line: rgba(79, 32, 22, 0.22);
+    --frame: #a63a2a; --frame-dark: #6f2318; --face: #fdf4ec;
   }
   body.night {
-    --bg1: #1c2c22; --bg2: #2e4636; --text: #f5f2ea; --sub: #b9c9bb; --line: rgba(245, 242, 234, 0.22);
-    --frame: #c9b98a; --frame-dark: #9c8d60; --face: #24382c;
+    --bg1: #2b1a14; --bg2: #4a2c1e; --text: #f8efe2; --sub: #d9bfa3; --line: rgba(248, 239, 226, 0.22);
+    --frame: #d08a3c; --frame-dark: #945a22; --face: #3a231a;
     --sun: #f08a7e; --sat: #8fb8e0;
   }
 
@@ -114,8 +115,8 @@
   .clock .hand        { stroke: var(--text); stroke-linecap: round; }
   .clock .hand-hour   { stroke-width: 9; }
   .clock .hand-minute { stroke-width: 6; }
-  .clock .hand-second { stroke: #c0392b; stroke-width: 2.5; }
-  .clock .pin         { fill: #c0392b; stroke: var(--face); stroke-width: 2; }
+  .clock .hand-second { stroke: var(--sun); stroke-width: 2.5; }
+  .clock .pin         { fill: var(--sun); stroke: var(--face); stroke-width: 2; }
 
   .date {
     font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
@@ -897,7 +898,7 @@
   // ---- 木の葉タイマー ----
 
   const LEAF_COUNT = 40;
-  const LEAF_COLORS = ["#3d5c46", "#5f8247", "#7a9a5e", "#8fb06f", "#a8c47e"];
+  const LEAF_COLORS = ["#a63a2a", "#c8552b", "#dd8136", "#e3ae3c", "#b08a3a"];
   const leaves = [];
 
   // 木の葉を並べる（毎回同じ形になるよう、決まった乱数を使う）
