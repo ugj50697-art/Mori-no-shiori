@@ -75,6 +75,24 @@ a {
   border-color: var(--forest-mid);
 }
 
+/* スマホ：文字の途中で折り返さず、入りきらないときはメニューを2段目へ */
+@media (max-width: 760px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding: 14px 24px;
+  }
+
+  .logo,
+  .site-header nav a {
+    white-space: nowrap;
+  }
+
+  .site-header nav {
+    gap: 16px;
+  }
+}
+
 /* Hero */
 .hero {
   max-width: 1200px;
